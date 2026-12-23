@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GetCourse: распределение заказов с вебинара по доске по времени просмотра</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>GetCourse: распределение заказов с вебинара по доске по времени просмотра</h1>
+<blockquote>
+<p>Процесс собран в GetCourse, заказ сам встал на нужный этап доски.</p>
+</blockquote>
+<h2>Задача</h2>
+<p>Заказы с нулевой стоимостью (регистрации на эфир) раскладываются по доске заказов по тому, сколько минут человек провёл на вебинаре: меньше 30, 30–59, 60–89, 90 и больше.</p>
+<h2>Что создано в аккаунте</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Объект</th>
+<th>Название</th>
+<th>Примечание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сценарий</td>
+<td>Сценарий автовебинара 100 минут</td>
+<td>команды: комната открыта, комментарии на 0 и 30 минуте, «Вебинар завершен» на 1 ч 40 м</td>
+</tr>
+<tr>
+<td>Автовебинар</td>
+<td>Автовебинар</td>
+<td>запуск по расписанию</td>
+</tr>
+<tr>
+<td>Доска</td>
+<td>Доска продаж</td>
+<td>этапы: «Смотрел до 30 мин», «Смотрел 30-59 мин», «Смотрел 60-89 мин», «Смотрел 90 и более мин», «Проверить вручную»</td>
+</tr>
+<tr>
+<td>Процесс</td>
+<td>Вебинар: распределение по доске по времени просмотра</td>
+<td>объект «Заказы»</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Логика процесса</h2>
+<p>Сегменты не пересекаются: условия проверяются сверху вниз, порог «не менее».</p>
+<ol>
+<li>Начало → «Смотрел 90 и более минут?»: да → этап «90 и более», нет → дальше.</li>
+<li>«Смотрел 60 и более минут?»: да → «60-89», нет → дальше.</li>
+<li>«Смотрел 30 и более минут?»: да → «30-59», нет → «до 30».</li>
+<li>Все четыре операции «Изменить доску продаж» ведут в «Распределён по доске» (завершение процесса).</li>
+</ol>
+<p>Условие: объект «Пользователь» → «Был во время вебинара» → выбран автовебинар → «Количество минут» → «Не менее» N. Пустых выходов нет («Показать пустые выходы» проверено), расстановка нормализована.</p>
+<h2>Что показала проверка</h2>
+<ul>
+<li>Минуты просмотра появляются в GetCourse только после выхода зрителя. Поэтому процесс ждёт конца эфира и только потом раскладывает заказы.</li>
+<li>Если данных о просмотре нет, заказ уходит на этап «Проверить вручную», а менеджер получает уведомление.</li>
+<li>Зритель посмотрел около десяти минут и вышел. Заказ сам встал на этап «Смотрел до 30 мин».</li>
+<li>Бесплатный заказ GetCourse может сам перевести на этап «Завершен». Автосмену этапа на доске нужно отключить.</li>
+</ul>
+<h2>Материалы</h2>
+<ul>
+<li><a href="../schemes/getcourse-vebinar-doska.svg">Схема</a></li>
+<li><a href="../screens/getcourse-07-vebinar-doska-process.jpg">Процесс в редакторе GetCourse</a></li>
+</ul>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

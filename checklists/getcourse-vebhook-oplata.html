@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Чек-лист: вебхук об оплате из GetCourse в Salebot</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Чек-лист: вебхук об оплате из GetCourse в Salebot</h1>
+<h2>Подготовка</h2>
+<ul>
+<li>☐ Доп. поле пользователя <code>sb_id</code> (строка) создано в GetCourse</li>
+<li>☐ Бот при заявке пишет <code>sb_id</code> (в <code>user_data</code> блока «Финал», <a href="../cases/08-zayavka-bot-getcourse-api.html">кейс о заявке из бота</a>)</li>
+<li>☐ Ключ API проекта Salebot взят в «Настройки проекта» (вставляет человек, в чат не присылать)</li>
+<li>☐ Константы проекта: <code>teach_url</code>, <code>pay_url</code></li>
+</ul>
+<h2>Процесс в GetCourse</h2>
+<ul>
+<li>☐ «Задачи → Процессы → Создать процесс», объект: <strong>заказ</strong></li>
+<li>☐ Условие входа: заказ оплачен / частично оплачен (две ветки)</li>
+<li>☐ Операция «Вызвать URL», метод <strong>POST</strong></li>
+<li>
+<p>☐ URL полной оплаты:
+<code>https://chatter.salebot.pro/getcourse_webhook/#{ключ Salebot}?client_id={object.user.sb_id}&amp;callback_text=paid&amp;email={object.user.email}</code></p>
+</li>
+<li>
+<p>☐ URL частичной оплаты: то же, <code>callback_text=partial</code></p>
+</li>
+<li>☐ Ветка «Ошибка»: уведомить сотрудника</li>
+<li>☐ Таймаут по умолчанию 10 секунд не увеличивать</li>
+</ul>
+<h2>Блоки в Salebot</h2>
+<ul>
+<li>☐ Блок с условием <code>getcourse paid</code> (слово getcourse + значение <code>callback_text</code>)</li>
+<li>☐ Блок с условием <code>getcourse partial</code></li>
+<li>☐ Тексты не содержат выдуманных цен и сроков</li>
+</ul>
+<h2>Проверка</h2>
+<ul>
+<li>☐ Тестовый заказ: полная оплата, сообщение пришло в Telegram</li>
+<li>☐ Частичная оплата: пришло сообщение о временном доступе</li>
+<li>☐ Клиент без <code>sb_id</code>: найден по email</li>
+<li>☐ Если вебхук не пришёл: проверить <code>client_id</code>, <code>phone</code>, <code>email</code> в URL</li>
+</ul>
+<h2>Проверка без Salebot (приёмник)</h2>
+<ul>
+<li>☐ Приёмник запущен (<code>tools/webhook_receiver.py</code>) и доступен из интернета: публичный сервис-приёмник или туннель</li>
+<li>☐ В операции «Вызвать URL» временно стоит адрес приёмника</li>
+<li>☐ Тестовый заказ: в логе есть <code>callback_text</code>, <code>client_id</code>/<code>email</code>, переменные подставлены (нет <code>{object...}</code>)</li>
+<li>☐ Скриншот запроса в <code>screens/</code>, затем вернуть адрес Salebot</li>
+</ul>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

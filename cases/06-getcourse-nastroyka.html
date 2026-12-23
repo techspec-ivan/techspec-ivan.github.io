@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Настройка продажи на GetCourse: продукт, предложение, обработка заказов</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Настройка продажи на GetCourse: продукт, предложение, обработка заказов</h1>
+<blockquote>
+<p>Схема продаж и чек-лист настройки.</p>
+</blockquote>
+<h2>ТЗ</h2>
+<p>Школа продаёт курс на GetCourse: основной тариф и рассрочка из двух платежей. Нужны: контроль оплат менеджером, передача заказов в CRM, письмо-подтверждение покупателю.</p>
+<h2>Схема</h2>
+<p><code>schemes/getcourse-sales.svg</code>: страница продажи → заказ → оплата → покупка (доступ). Ниже основной линии: процесс обработки заказов, рассрочка, процессы для CRM.</p>
+<h2>Решение по шагам</h2>
+<ol>
+<li><strong>Домен и SSL.</strong> Привязка по NS или CNAME, SSL от Let's Encrypt ставится сам. Домен: <code>#{домен школы}</code>.</li>
+<li><strong>Продукт «Курс».</strong> Тип: доступ к тренингу. После старта продаж не удалять и не менять: у учеников с активными покупками пропадёт доступ. Ненужное скрывать.</li>
+<li><strong>Предложение «Полная оплата».</strong> Цена <code>#{цена}</code>, ставка НДС для чека, включено «Завершать заказ автоматически при получении оплаты».</li>
+<li><strong>Предложение «Рассрочка».</strong> «Разрешена частичная оплата», сумма первого платежа <code>#{сумма}</code> (копейки через точку, без пробелов), «Открывать при частичной оплате» на 10 дней.</li>
+<li><strong>Платежи.</strong> Get Модуль (заявка в «Профиль → Прием платежей») или сторонняя платёжка на платном тарифе. Решает заказчик. Заявки, реквизиты и пароли оформляет человек.</li>
+<li><strong>Страница продажи</strong> («Сайт → Страницы») с формой и предложением. Обязателен футер с реквизитами <code>#{реквизиты}</code>.</li>
+<li><strong>Процесс «Обработка заказов»</strong> (объект: заказ).</li>
+<li>Вход: заказы со статусом «Новый», периодическая проверка.</li>
+<li>Ветка 1: до 30 дней ждём оплату.</li>
+<li>Ветка 2: ждём отмену заказа.</li>
+<li>Ветка 3: задержка 1 минута, затем вопрос менеджеру: взять заказ в работу или пометить дубль статусом «Ложный».</li>
+<li><strong>Три процесса для CRM:</strong> «Новый заказ», «Частично оплачен», «Полная оплата». Задержка 10–15 минут, потому что процессы проверяются раз в несколько минут. Интеграция через Vakas-tools; правила в amoCRM настраиваются раньше запуска процессов.</li>
+<li><strong>Письмо-подтверждение.</strong> Рассылка с переменными <code>{first_name}</code>, <code>{unsubscribe_link}</code>; текст <code>#{текст письма}</code>.</li>
+</ol>
+<h2>Риски и как они закрыты</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Риск</th>
+<th>Что делаем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Правка продукта после старта продаж</td>
+<td>Не трогаем, скрываем ненужное</td>
+</tr>
+<tr>
+<td>Ручная правка срока доступа, потом «Пересчитать покупку»</td>
+<td>Пересчёт не нажимаем: срок вернётся к значению из предложения</td>
+</tr>
+<tr>
+<td>Дубли заказов</td>
+<td>Статус «Ложный» в ветке менеджера</td>
+</tr>
+<tr>
+<td>Процессы CRM срабатывают раньше, чем нужно</td>
+<td>Задержка 10–15 минут, правила в amoCRM готовим заранее</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Тест перед запуском</h2>
+<p>Тестовый заказ по каждому предложению; проверить статус заказа, создание покупки, доступ к тренингу, срок временного доступа при рассрочке, письмо, передачу в CRM. Полный список: <code>checklists/getcourse-prodazhi.md</code>.</p>
+<h2>Артефакты</h2>
+<ul>
+<li><code>schemes/getcourse-sales.svg</code> — схема.</li>
+<li><code>checklists/getcourse-prodazhi.md</code> — чек-лист настройки.</li>
+</ul>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Аналитика запуска: из какого канала пришли деньги</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Аналитика запуска: из какого канала пришли деньги</h1>
+<blockquote>
+<p>Скрипт отчёта и дашборд в GetCourse. Цифры в примере условные.</p>
+</blockquote>
+<h2>Задача</h2>
+<p>Школа видит регистрации по каналам, но не знает, какой канал приносит оплаты. Нужен один отчёт: регистрации, приход на эфир, заказы, оплаты и цена продажи.</p>
+<h2>Решение</h2>
+<p><strong>1. Метки.</strong> Одна таблица ссылок, строчные латинские буквы, <code>utm_source</code> = площадка, <code>utm_campaign</code> = запуск.</p>
+<p><strong>2. Сохранение в GetCourse.</strong> В форме обработчик «Собирать utm-метки в доп. поля заказа» стоит ниже «Создать заявку/заказ».</p>
+<p><strong>3. Дашборд</strong> («Ученики» → «Дашборды»):</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Данные</th>
+<th>Условие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Регистрации</td>
+<td>заказы</td>
+<td>предложение вебинара за 0 ₽</td>
+</tr>
+<tr>
+<td>Пришли на эфир</td>
+<td>пользователи</td>
+<td>были во время вебинара</td>
+</tr>
+<tr>
+<td>Заказы</td>
+<td>заказы</td>
+<td>платный продукт</td>
+</tr>
+<tr>
+<td>Оплаты</td>
+<td>заказы</td>
+<td>платный продукт и есть платёж</td>
+</tr>
+<tr>
+<td>Деньги</td>
+<td>платежи</td>
+<td>связаны с заказом на продукт, метрика «Денег получено»</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="z" href="../screens/getcourse-23-dashbord-obrezka.png"><img alt="Дашборд в GetCourse" src="../screens/getcourse-23-dashbord-obrezka.png" /></a></p>
+<p>Конверсию считать между сегментами одного типа, лучше по пользователям. Блоки показать в разрезе по источнику.</p>
+<p><strong>4. Цена продажи.</strong> Расход рекламы берём из кабинета и сводим с заказами скриптом. Скрипт убирает повторы по e-mail и показывает людей без метки отдельной строкой.</p>
+<h2>Пример отчёта на условных данных</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Источник</th>
+<th>Регистрации</th>
+<th>Пришли</th>
+<th>Заказы</th>
+<th>Оплатили</th>
+<th>Выручка, ₽</th>
+<th>Расход, ₽</th>
+<th>Цена продажи, ₽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>telegram</td>
+<td>90</td>
+<td>51 (56%)</td>
+<td>15</td>
+<td>6</td>
+<td>90 000</td>
+<td>27 000</td>
+<td>4 500</td>
+</tr>
+<tr>
+<td>email</td>
+<td>60</td>
+<td>42 (70%)</td>
+<td>8</td>
+<td>4</td>
+<td>60 000</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>vk</td>
+<td>140</td>
+<td>51 (36%)</td>
+<td>8</td>
+<td>3</td>
+<td>45 000</td>
+<td>42 000</td>
+<td>14 000</td>
+</tr>
+<tr>
+<td>max</td>
+<td>35</td>
+<td>24 (68%)</td>
+<td>3</td>
+<td>1</td>
+<td>15 000</td>
+<td>5 000</td>
+<td>5 000</td>
+</tr>
+<tr>
+<td>без метки</td>
+<td>25</td>
+<td>7 (28%)</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Что видно.</strong> VK дал больше всех регистраций, 140, но только 3 оплаты по 14 000 ₽ расхода на каждую. Telegram дал 90 регистраций и 6 оплат по 4 500 ₽. Судить только по регистрациям нельзя.</p>
+<p><strong>Что проверить дальше.</strong> Почему из VK на эфир пришли 36%: напоминания, время, обещание в рекламе. Оплат в примере мало, поэтому отключать канал по одному запуску рано. У 25 человек нет метки: найти ссылку без <code>utm</code>.</p>
+<h2>Где цифры обманывают</h2>
+<ul>
+<li>Комиссия платёжной системы: «Денег оплачено» и «Денег получено» отличаются.</li>
+<li>Один человек регистрируется дважды. Здесь источник берётся из первой записи.</li>
+<li>Один зритель с двух устройств может посчитаться дважды.</li>
+<li>Правка общего сегмента меняет все дашборды и рассылки, где он стоит.</li>
+</ul>
+<h2>Файлы</h2>
+<ul>
+<li><a href="../tools/otchet_po_metkam.py">Скрипт отчёта</a>, проверка: <code>python3 otchet_po_metkam.py test</code></li>
+<li><a href="../tools/demo-uchastniki.csv">Пример участников</a> и <a href="../tools/demo-rashody.csv">расходов</a></li>
+<li><a href="../checklists/analitika-metki.html">Чек-лист меток</a></li>
+</ul>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

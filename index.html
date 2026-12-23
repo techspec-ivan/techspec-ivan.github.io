@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иван, технический специалист онлайн-школ</title>
+<meta name="description" content="Настраиваю GetCourse, чат-боты, рассылки, вебинары, Tilda и CRM. Кейсы со схемами, файлами и разбором.">
+<meta property="og:title" content="Иван, технический специалист онлайн-школ">
+<meta property="og:description" content="Настраиваю GetCourse, чат-боты, рассылки, вебинары, Tilda и CRM. Кейсы со схемами, файлами и разбором.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://techspec-ivan.github.io/">
+<meta property="og:image" content="https://techspec-ivan.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;font:400 17px/1.55 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(36px,4.5vw,60px);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(28px,3.2vw,40px);line-height:1.15;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.3}
+.nav{display:flex;align-items:center;gap:32px;height:72px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:500;text-decoration:none;margin-right:auto;min-height:44px}
+.links{display:flex;gap:28px}.links a{text-decoration:none;color:var(--mut);font-size:16px;padding:10px 0}.links a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--fg);transition:background-color .15s,border-color .15s,color .15s}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--bg)}.btn.sm{min-height:44px;padding:0 16px}
+.btn.ghost{background:none;color:var(--fg);border-color:var(--wire)}.btn.ghost:hover{border-color:var(--fg);background:var(--soft);color:var(--fg)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:56px;align-items:center;padding-top:24px;padding-bottom:96px}
+.lead{font-size:20px;line-height:1.5;color:var(--mut);margin:24px 0 32px;max-width:30em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.note{color:var(--mut);font-size:15px;margin-top:24px;max-width:28em}
+.canvas{background:var(--card) radial-gradient(var(--dot) 1.3px,transparent 1.4px) 0 0/20px 20px;border:1px solid var(--hair);border-radius:18px;padding:32px 32px 0}
+.flow{max-width:480px;margin:0 auto}
+.node{position:relative;width:272px;max-width:100%;margin:0 auto;border-radius:10px;padding:10px 16px;text-align:center;font-size:15px;line-height:1.35;color:#14211d;border:1px solid transparent}
+.node b{display:block;font-weight:500}.node span{font-size:13px;color:#43534c}
+.start{background:#c9431f}.done{background:#1d7f57}.start,.done,.start span,.done span{color:#fff}
+.msg{background:#eef8fc;border-color:#a9d3e2}.wait{background:#b9efd8}.cond{background:#d9cff0;border:0}
+.node .ok{color:#176b49;font-weight:500}
+.wire{display:block;width:2px;height:20px;background:var(--wire);margin:0 auto;position:relative}
+.wire::after{content:"";position:absolute;left:-3px;bottom:-1px;width:8px;height:5px;background:var(--wire);clip-path:polygon(0 0,100% 0,50% 100%)}
+.cond legend{float:left;width:100%;font-weight:500;padding:0 0 8px}.cond label{display:inline-block;clear:both;cursor:pointer}.cond label+label{margin-left:4px}
+.cond input{position:absolute;opacity:0}.cond label span{display:block;padding:7px 14px;border-radius:7px;font-size:14px;color:#14211d;background:#ffffff80}
+.cond input:checked+span{background:#14211d;color:#fff}.cond input:focus-visible+span{outline:2px solid #14211d;outline-offset:2px}
+.cond::after{content:"";display:block;clear:both}
+.fork{display:block;width:100%;height:28px;overflow:visible}.fork path{fill:none;stroke:var(--wire);stroke-width:2;vector-effect:non-scaling-stroke;transition:opacity .2s}
+.br{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.br>div{transition:opacity .2s}.br .node{padding:10px 8px}
+.flow:has(#yes:checked) :is(.bn,.fn),.flow:has(#no:checked) :is(.by,.fy){opacity:.32}
+figcaption{color:var(--mut);font-size:14px;line-height:1.45}
+.canvas figcaption{text-align:center;padding:14px 32px;margin:28px -32px 0;background:var(--card);border-top:1px solid var(--hair);border-radius:0 0 17px 17px}
+section{padding:0 0 112px}.sub{color:var(--mut);margin-top:12px;max-width:42em}
+.best{display:grid;grid-template-columns:5fr 7fr;gap:20px;margin-top:32px}
+.best>a{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden;text-decoration:none;transition:border-color .15s}
+.best>a:hover{border-color:var(--wire)}.best>a:hover h3{text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:4px}
+.best>a>div{padding:24px;display:flex;flex-direction:column;gap:8px}.best p{color:var(--mut)}
+.best .big{grid-column:1/-1;flex-direction:row;align-items:stretch}.big>div{flex:0 0 34%;justify-content:center;padding:32px!important}.big h3{font-size:28px;line-height:1.2}
+.best img{display:block;width:100%;object-fit:cover;object-position:left top}.big img{flex:1;min-width:0;height:340px;object-position:left top;border-left:1px solid var(--hair)}
+.chat img,.board img{height:300px;border-bottom:1px solid var(--hair)}.chat img{object-fit:contain;background:#f0f1f5}.board img{object-position:center top}
+.st{display:inline-flex;align-items:baseline;gap:8px;font-size:15px;color:var(--mut)}.st::before{content:"";flex:none;width:9px;height:9px;border-radius:3px;border:2px solid var(--wire)}
+.st.ok,.best .st.ok{color:var(--ok)}.st.ok::before{background:var(--ok);border-color:var(--ok)}
+.st.part,.best .st.part{color:var(--part)}.st.part::before{border-color:var(--part);background:linear-gradient(90deg,var(--part) 50%,transparent 50%)}
+.best .st{margin-top:4px}
+.run{display:grid;grid-template-columns:320px minmax(0,1fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:32px;margin-top:40px;position:relative}
+.run input{position:absolute;opacity:0;pointer-events:none}
+.run label{grid-column:1;position:relative;display:flex;align-items:center;min-height:56px;padding:12px 16px 12px 48px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:500;transition:background-color .15s,color .15s}
+.run label::before{content:"";position:absolute;left:16px;top:50%;margin-top:-6px;width:16px;height:12px;border-radius:4px;background:var(--card);border:2px solid var(--wire);z-index:1}
+.run label:not(:last-of-type)::after{content:"";position:absolute;left:23px;top:calc(50% + 7px);height:44px;width:2px;background:var(--wire);z-index:1}
+.run label:hover{color:var(--fg)}.run input:checked+label{background:var(--soft);color:var(--fg)}.run input:checked+label::before{background:var(--ok);border-color:var(--ok)}
+.run input:focus-visible+label{outline:2px solid var(--acc);outline-offset:2px}
+.pane{display:none;grid-column:2;grid-row:1/-1}.run input:checked+label+.pane{display:block}
+.scr{background:#fff;border:1px solid var(--hair);border-radius:16px;overflow:hidden;aspect-ratio:2.5}.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+.pane p{margin-top:16px;max-width:40em}.pane .st{margin-top:8px}.more{margin-top:32px}
+.finds{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;margin-top:40px}.finds>div{border-top:2px solid var(--fg);padding-top:20px;display:flex;flex-direction:column;gap:12px}.finds p{color:var(--mut)}.finds .fix{color:var(--fg);font-weight:500;margin-top:auto;padding-top:4px}
+.contact.ph{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;align-items:center;padding:40px 48px 40px 40px}.foto{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:12px}
+.list{margin-top:32px;border-top:1px solid var(--hair)}details{border-bottom:1px solid var(--hair)}
+summary{display:grid;grid-template-columns:minmax(0,1fr) 240px 16px;gap:24px;align-items:baseline;padding:16px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:8px;height:8px;border:solid var(--wire);border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:end;align-self:center}details[open]>summary::after{transform:rotate(225deg)}
+.ct{font-weight:500;font-size:18px}summary:hover .ct{color:var(--acc)}.cg{color:var(--mut);font-size:15px}
+.cb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;padding:8px 0 40px}.ctx>*+*{margin-top:12px}.ctx b{font-weight:500}.ctx ul{padding:0;list-style:none}.ctx li a{display:inline-block;padding:5px 0}
+.cb code{overflow-wrap:anywhere}.cf{display:grid;gap:24px;align-content:start}.cf img{display:block;width:100%;height:auto;border:1px solid var(--hair);border-radius:10px;background:#fff}.cf figcaption{margin-top:8px}
+.price{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1px solid var(--hair)}
+.price li{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--hair)}.pn{font-weight:500}.pn small{display:block;font-weight:400;font-size:15px;color:var(--mut);line-height:1.4;margin-top:4px}.pp{white-space:nowrap;font-variant-numeric:tabular-nums}
+.steps{list-style:none;padding:0;margin:40px 0 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.steps li{position:relative;padding-top:32px}.steps li::before{content:"";position:absolute;top:0;left:0;width:20px;height:14px;border-radius:4px;background:#d9cff0;border:1px solid #b5a6dc}
+.steps li:first-child::before{background:#c9431f;border-color:#c9431f}.steps li:last-child::before{background:#1d7f57;border-color:#1d7f57}.steps li:nth-child(3)::before{background:#b9efd8;border-color:#8bd3b4}
+.steps li:not(:last-child)::after{content:"";position:absolute;top:6px;left:28px;right:-24px;height:2px;background:var(--wire)}
+.steps p{color:var(--mut);margin-top:8px;font-size:16px}
+.contact{background:linear-gradient(90deg,var(--card) 52%,transparent 78%),radial-gradient(var(--dot) 1.3px,transparent 1.4px) 0 0/20px 20px,var(--card);border:1px solid var(--hair);border-radius:18px;padding:64px 48px;margin-bottom:64px}.contact h2{max-width:18em}.contact p{color:var(--mut);margin:16px 0 28px}
+footer{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--mut);font-size:15px;padding-bottom:40px!important}
+@media(max-width:960px){.run{display:block}.run label:not(:last-of-type)::after{display:none}.pane{padding:12px 0 24px}.finds{grid-template-columns:1fr;gap:32px}.hero{grid-template-columns:minmax(0,1fr);gap:48px;padding-bottom:80px}.best,.price,.cb{grid-template-columns:minmax(0,1fr)}.best .big{flex-direction:column}.big img{border:0;border-top:1px solid var(--hair);flex:none;height:auto}.steps{grid-template-columns:1fr 1fr}.steps li:nth-child(2)::after{display:none}summary{grid-template-columns:minmax(0,1fr) 16px;gap:4px 16px}.ct{grid-column:1}.cg{display:none}summary .st{grid-column:1}summary::after{grid-column:2;grid-row:1}}
+@media(max-width:600px){.contact.ph{grid-template-columns:1fr;gap:28px;padding:20px 20px 32px}body{font-size:16px}.wrap{padding:0 20px}.links{display:none}.nav{height:64px}.hero{padding-top:20px}.lead{font-size:18px;margin:16px 0 24px}.acts .btn{flex:1 1 100%;justify-content:center}.canvas{padding:24px 12px 0}.canvas figcaption{margin:24px -12px 0;padding:14px 16px}.node{font-size:14px}section{padding-bottom:80px}.chat img,.board img{height:220px}.best>a>div,.big>div{padding:20px!important}.big h3{font-size:24px}.steps{grid-template-columns:1fr;gap:28px}.steps li{padding:0 0 0 40px}.steps li::before{top:5px}.steps li:not(:last-child)::after,.steps li:nth-child(2)::after{display:block;top:26px;bottom:-26px;left:9px;right:auto;width:2px;height:auto}.contact{padding:40px 24px;margin-bottom:48px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.note:has(.ava){display:flex;align-items:center;gap:16px;max-width:30em}.ava{flex:none;width:64px;height:64px;border-radius:14px;object-fit:cover}
+.b24{display:grid;grid-template-columns:280px minmax(0,1fr);gap:56px;align-items:center}.b24 .foto{border-radius:16px}
+.b24 dl{margin:32px 0 0;border-top:1px solid var(--hair)}.b24 dl div{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--hair)}dt{font-weight:500}dd{margin:0;color:var(--mut)}
+@media(max-width:960px){.b24{grid-template-columns:1fr;gap:32px}.b24 .foto{max-width:280px}}@media(max-width:600px){.b24 dl div{grid-template-columns:1fr}}
+.st.part{color:var(--ok)}.st.part::before{background:none;border-color:var(--ok)}
+.tl{color:var(--mut);font-size:15px}.skills,.jobs{list-style:none;padding:0;margin-top:40px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px}.skills li{border-top:1px solid var(--hair);padding:20px 0 32px;display:flex;flex-direction:column;gap:8px}.skills .tl{color:var(--ok);margin-top:auto;padding-top:4px}
+.jobs{margin-top:28px}.jobs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline;border-top:1px solid var(--hair);padding:16px 0}.jobs p:last-child{grid-column:1/-1;color:var(--mut)}.b24 .fix{font-weight:500;border-top:1px solid var(--hair);padding-top:16px}
+@media(max-width:960px){.skills{grid-template-columns:1fr 1fr}}@media(max-width:600px){.skills{grid-template-columns:1fr}.skills li{padding:16px 0 20px}}
+.soon>*{opacity:0}.nb{white-space:nowrap}
+.talk{height:300px;padding:16px 20px!important;background:#eef1f6;border-bottom:1px solid var(--hair);display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:15px;line-height:1.35}
+.best .talk p{color:#14211d;max-width:82%;padding:10px 14px;border-radius:14px;background:#fff;position:relative}.best .talk .bot{align-self:flex-start;border-bottom-left-radius:4px}.best .talk .me{align-self:flex-end;background:#1a53c8;color:#fff;border-bottom-right-radius:4px}
+.best .talk .typing{color:transparent}.typing::after{content:"";position:absolute;left:16px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#8b9a94;box-shadow:12px 0 #8b9a94,24px 0 #8b9a94;animation:tp .5s ease-in-out infinite alternate}@keyframes tp{to{opacity:.35}}
+.run input:checked+label+.pane,details[open]>.cb{animation:pn .32s cubic-bezier(.22,1,.36,1)}@keyframes pn{from{opacity:0;transform:translateX(12px)}}
+.run.auto input:checked+label{background:linear-gradient(var(--hair),var(--hair)) 0 0/100% 100% no-repeat var(--soft);animation:bar 4.5s linear}@keyframes bar{from{background-size:0 100%}}
+.run.auto:hover input:checked+label{animation-play-state:paused}
+.more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}button.btn{font-family:inherit;cursor:pointer}
+dialog{border:0;padding:0;background:none;width:min(1100px,94vw);max-width:none}dialog::backdrop{background:#0b0f0dd9}dialog video{display:block;width:100%;height:auto;border-radius:14px;background:#f3f6f5}dialog form{margin-top:16px;text-align:center}
+@media(max-width:600px){.talk{height:auto;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
+.rest>summary,.faq summary{grid-template-columns:minmax(0,1fr) 16px}.rest>summary .ct{color:var(--acc)}.rest{border-bottom:0}.rest[open]>summary{border-bottom:1px solid var(--hair)}
+.faq p{max-width:68ch;padding:0 40px 24px 0;color:var(--mut)}
+.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);padding-bottom:112px}h1{font-size:clamp(38px,5vw,68px)}
+.who{position:relative;width:100%;aspect-ratio:.84;border-radius:24px;background:var(--card) radial-gradient(var(--dot) 1.3px,transparent 1.4px) 0 0/20px 20px;box-shadow:inset 0 0 0 1px var(--hair)}
+.who img{position:absolute;bottom:0;left:0;width:100%;height:auto;border-radius:0 0 24px 24px}
+.who .node{position:absolute;width:auto;margin:0;padding:12px 18px;font-size:16px}.who .start{top:36px;left:-24px}.who .msg{top:61%;right:-20px}.who .wait{bottom:36px;left:-24px}
+.path{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.color{background:#d9cff0;color:#14211d;border-radius:24px;padding:56px 48px;margin-bottom:112px}.color .sub,.color .finds p{color:#41385a}.color .finds .fix{color:#14211d}.color .finds>div{border-color:#14211d}
+.contact{border-radius:24px}
+.b24{align-items:start}
+@media(max-width:1260px){.who{aspect-ratio:.8}.who .start,.who .wait{left:12px}.who .msg{right:12px}}
+@media(max-width:960px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:80px}.path{grid-template-columns:minmax(0,1fr);gap:32px}.who{max-width:520px}}
+@media(max-width:600px){h1{font-size:36px}.who{border-radius:20px;aspect-ratio:.8}.who img{border-radius:0 0 20px 20px}.who .node{font-size:14px;padding:9px 13px}.who .start{top:16px}.who .wait{bottom:16px}.color{padding:36px 20px;margin-bottom:80px;border-radius:20px}}
+.scr{aspect-ratio:auto;min-height:372px;border:0;display:grid}
+.best{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.best>.chat{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--hair);border-radius:16px;overflow:hidden}
+.best>*>div.cap{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;margin-top:auto}.best>a>div.scn{padding:0;height:396px;display:block}.scn .sc{padding:20px}
+.best .talk{height:300px;justify-content:flex-start;overflow-y:auto;border:0;padding:20px!important}.best .talk p{white-space:pre-line}.best .talk p:first-child{margin-top:auto}
+.keys{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:0 20px 16px;background:#eef1f6;min-height:96px}.keys button{font:500 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #1a53c8;background:#fff;color:#1a53c8;cursor:pointer;transition:background-color .15s,color .15s}.keys button:hover{background:#1a53c8;color:#fff}
+.flow>.wire::before,.by>.wire::before{content:"";position:absolute;left:-3px;top:0;width:8px;height:8px;border-radius:3px;background:#f0643f;opacity:0;animation:run 4.8s linear infinite}.flow>.wire:nth-of-type(2)::before{animation-delay:.6s}.flow>.wire:nth-of-type(3)::before{animation-delay:1.2s}.by>.wire::before{animation-delay:2.2s}
+@keyframes run{0%{opacity:1;transform:none}11%{opacity:1;transform:translateY(14px)}12%,100%{opacity:0;transform:translateY(14px)}}
+.who .node::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:2px solid var(--fg);opacity:0;animation:ping 6s ease-out infinite}.who .msg::after{animation-delay:1.2s}.who .wait::after{animation-delay:2.4s}
+@keyframes ping{0%{opacity:.7;transform:none}16%,100%{opacity:0;transform:scale(1.14,1.4)}}
+@media(max-width:960px){.best{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.scr{min-height:0}.best .talk{height:320px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+.keys:focus{outline:none!important;border-radius:0!important}
+.tape{display:flex;overflow:hidden;margin:32px 0 28px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tape>div{display:flex;flex:none;gap:12px;padding-right:12px;animation:tape 48s linear infinite}.tape:hover>div{animation-play-state:paused}.tape span{white-space:nowrap;padding:11px 18px;border-radius:10px;background:var(--card);border:1px solid var(--hair);font-weight:500}
+@keyframes tape{to{transform:translateX(-100%)}}
+.sk{border:0}.sk>summary{display:inline-flex;gap:0;padding:0 20px}.sk>summary::after{margin-left:14px}.sk>summary .b,.sk[open]>summary .a{display:none}.sk[open]>summary .b{display:inline}
+.ai{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center}.ai .acts{margin-top:28px}.ai .note{margin-top:16px}
+.models{border:0;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}.models legend{color:var(--mut);font-size:15px;margin-bottom:10px;padding:0}.models label{position:relative;cursor:pointer}.models input{position:absolute;inset:0;opacity:0;cursor:pointer}.models span{display:flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--wire);border-radius:10px;font-weight:500;transition:background-color .15s,color .15s}.models input:checked+span{background:var(--fg);color:var(--bg);border-color:var(--fg)}.models input:focus-visible+span{outline:2px solid var(--acc);outline-offset:3px}
+.ail{list-style:none;padding:0;margin-top:24px;display:grid;gap:10px}.ail li{padding-left:26px;position:relative}.ail li::before{content:"";position:absolute;left:0;top:.45em;width:11px;height:11px;border-radius:4px;background:#5b8def}
+.aib{background:#1b2a4a radial-gradient(#ffffff1c 1.3px,transparent 1.4px) 0 0/20px 20px;color:#fff;border-radius:24px;padding:28px;min-height:430px;display:flex;flex-direction:column;gap:20px;transition:background-color .8s}.aib.day{background-color:#2b5fb3}
+.aih{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.aih time{font-size:46px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}.aih span{font-size:15px}.aih span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#63cf9c;margin-right:9px;animation:live 2s ease-in-out infinite}@keyframes live{50%{opacity:.35}}
+.aib p{border-radius:14px;padding:12px 16px;max-width:86%;margin:0}.aib .q{align-self:flex-end;background:#cfe0ff;color:#14211d;border-bottom-right-radius:4px}.aib .an{background:#fff;color:#14211d;border-bottom-left-radius:4px;margin-top:auto;min-height:98px}
+.hop{list-style:none;padding:0;margin:auto 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.hop li{position:relative;text-align:center;border:1px solid #ffffff59;border-radius:10px;padding:12px 4px;font-weight:500;font-size:15px;background:#ffffff14;transition:background-color .3s,color .3s}.hop li+li::before{content:"";position:absolute;right:100%;top:50%;width:29px;height:2px;background:#ffffff59}.hop li+li::after{content:"";position:absolute;left:-29px;top:calc(50% - 4px);width:10px;height:10px;border-radius:3px;background:#f0643f;opacity:0}.hop .on{background:#fff;color:#14211d}.hop li+.on::after{animation:hop .45s ease-out}@keyframes hop{from{opacity:1;transform:none}to{opacity:1;transform:translateX(20px)}}
+.bar{position:fixed;inset:0 0 auto;height:3px;background:#f0643f;transform-origin:0 0;transform:scaleX(0);z-index:9;pointer-events:none}@supports(animation-timeline:scroll()){.bar{animation:grow linear both;animation-timeline:scroll()}}@keyframes grow{to{transform:scaleX(1)}}
+.who .node{translate:var(--mx,0) var(--my,0);transition:translate .35s ease-out}
+.finds>div,.best>*,.btn{transition:translate .25s,background-color .15s,border-color .15s,color .15s}@media(hover:hover){.finds>div:hover,.best>*:hover{translate:0 -4px}.btn:hover{translate:0 -2px}}
+@media(max-width:960px){.ai{grid-template-columns:minmax(0,1fr);gap:32px}}@media(max-width:600px){.aib{padding:20px;min-height:400px}.hop{gap:16px}.hop li{font-size:14px}.hop li+li::before{width:17px}.hop li+li::after{left:-17px}.hop li+.on::after{animation-name:hop2}}@keyframes hop2{from{opacity:1}to{opacity:1;transform:translateX(8px)}}
+@media(prefers-reduced-motion:reduce){.tape{-webkit-mask:none;mask:none}.tape>div{flex-wrap:wrap;flex:1}.tape>div+div{display:none}}
+.hop li{display:grid;place-items:center;line-height:1.25}.aih span{white-space:nowrap}@media(max-width:600px){.aih time{font-size:40px}}
+.sc{--t:0s;height:100%;padding:28px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;color:#14211d;font-size:15px;line-height:1.4;background:var(--tint,#e8eeeb)}
+.s1{--tint:#f8dfd5}.s2{--tint:#d9ecf5}.s3{--tint:#ddd3f2}.s4{--tint:#f7e7bf}.s5{--tint:#bfeedb}.s6{--tint:#dfe7e3}.bd{--tint:#ddd3f2}
+.s3,.s6,.bd{grid-template-columns:minmax(0,1fr)}
+.sc p,.pane .sc p{margin:0;max-width:none}.sc b{font-weight:500}.sc span,.sc small{color:#51605a}
+.s-card{background:#fff;border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 28px #14211d14}
+.sc .s-h{font-size:19px;line-height:1.25}.s-m,.s-f small{font-size:13px}
+.s-f{border:1px solid #cfd8d4;border-radius:8px;padding:6px 12px 8px;display:flex;flex-direction:column}.sc .s-f span{color:#14211d;white-space:nowrap}
+.s-btn{align-self:flex-start;background:#c9431f;color:#fff;font-weight:500;border-radius:8px;padding:10px 18px;margin-top:4px}.s2 .s-btn,.s4 .s-btn{background:#1d7f57}
+.sc mark{background:#fbe3a6;color:inherit;border-radius:4px;padding:1px 5px;display:inline-block}.sc .s-sum{font-size:28px;line-height:1.1}
+.s-toast{background:#14211d;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:3px}.s-toast b{color:#fff}.sc .s-toast span{color:#c3cfca;font-size:14px}
+.s-toast b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#63cf9c;margin-right:9px}.s-toast.warn b::before{background:#f0a13f}
+.s-col,.s-list{display:flex;flex-direction:column;gap:12px}.s-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.s-list{gap:9px}.s-n{background:#fff;border-radius:11px;padding:10px 16px;display:flex;gap:16px;align-items:baseline}.s-n time{font-weight:500;color:#5b469b;flex:none}.s-n b,.s-n p span{display:block}.s-n span{font-size:14px}
+.s-n.live{background:#5b469b}.s-n.live *{color:#fff!important}
+.s-l{position:relative;display:flex;align-items:center;gap:14px;border:1px solid #dbe3df;border-radius:10px;padding:12px 14px}.s-l i{font-style:normal;font-weight:500;width:32px;height:32px;border-radius:8px;background:#e8eeeb;display:grid;place-items:center;flex:none}.s-l b,.s-l p span{display:block}.s-l p span{font-size:14px}
+.s-l em{font-style:normal;font-weight:500;font-size:14px;border-radius:7px;padding:5px 10px;position:absolute;right:14px}.s-l .open{background:#1d7f57;color:#fff}.s-l .shut{background:#e8eeeb;color:#51605a;opacity:0}
+.s6 .s-card{gap:0}.s6 .s-h{margin-bottom:8px}.s-r{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;border-top:1px solid #e8eeeb}.s-r i{width:12px;height:12px;border-radius:4px;background:#1d7f57}.s-r.q i{background:#a48fd6}.s-r.end i{background:#c9431f}.sc .s-r span{font-size:14px}
+.s-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:100%}.s-cols>div{background:#ffffff80;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px}.sc .s-cols span{font-size:13px;color:#41385a;font-weight:500}.sc .s-cols p{background:#fff;border-radius:8px;padding:9px 10px;color:#51605a;font-size:13px}.s-cols p b{display:block;font-size:15px;color:#14211d}
+.play .up{animation:s-up .45s cubic-bezier(.22,1,.36,1) backwards}.play .ty{animation:s-ty .5s steps(12) backwards}.play .press{animation:s-pr .35s}.play .shut{animation:s-sh .01s backwards}
+.play :is(.up,.ty,.press,.shut){animation-delay:calc(var(--d,0s) - var(--t))}
+@keyframes s-up{from{opacity:0;transform:translateY(14px)}}@keyframes s-ty{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}@keyframes s-pr{50%{transform:scale(.93);filter:brightness(.85)}}@keyframes s-sh{from,to{opacity:1}}
+@media(max-width:600px){.sc,.s3,.s6,.bd{grid-template-columns:minmax(0,1fr);padding:16px;gap:12px}.s-card{padding:16px}.s-two{grid-template-columns:1fr}.best>a>div.scn{height:auto;padding:0}.s-cols{grid-template-columns:1fr 1fr}.scn .sc{padding:16px}}
+@media(max-width:600px){.s-l{padding:12px}.sc .s-l p{padding-right:76px}.best>a>div.scn{padding:0!important}}
+/* Телефон: нижнее меню, карточки листаются вбок, прайс свёрнут */
+.tab,.swipe,.all{display:none}
+@media(max-width:600px){
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.nav .btn{display:none}.nav{height:56px}
+.tab{display:flex;align-items:center;position:fixed;inset:auto 0 0;z-index:8;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--hair)}
+.tab a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--fg);font-weight:500;font-size:15px}.tab .btn{flex:1.5;color:var(--bg);padding:0}
+section{padding-bottom:56px;scroll-margin-top:16px}.color{margin-bottom:56px;padding:28px 20px}
+h1{font-size:33px}h2{font-size:26px}
+.hero{gap:24px;padding:8px 20px 56px}.ht{display:contents}.hero h1{order:1}.hero .lead{order:2;margin:-8px 0 0;font-size:17px}.hero .acts{order:3;flex-wrap:nowrap;gap:8px;margin:0}.hero .who{order:4;aspect-ratio:.86}.hero .note{order:5;margin:0}
+.hero .acts .btn{flex:1 1 auto;padding:0 10px;font-size:15px;white-space:nowrap}
+.who .start{top:12px;left:12px}
+.swipe{display:block;color:var(--mut);font-size:15px;margin-top:16px}.swipe::after{content:" →"}.color .swipe{color:#41385a}
+.run{display:grid;grid-template:auto auto/none;grid-auto-flow:column;grid-auto-columns:86%;column-gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -20px 0;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}
+.run::-webkit-scrollbar,.finds::-webkit-scrollbar{display:none}
+.run input{display:none}.run label{grid-row:1;grid-column:auto;padding:8px 0;min-height:44px;color:var(--fg)!important;background:none!important;font-size:18px;pointer-events:none;gap:12px}.run label::before{position:static;margin:0;flex:none;background:var(--ok);border-color:var(--ok)}
+.run .pane{grid-row:2;grid-column:auto;display:flex;flex-direction:column;padding:0;scroll-snap-align:start;animation:none!important}.run .pane .scr{min-height:404px}
+.finds{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -20px 0;padding:0 20px;scroll-padding:0 20px;scrollbar-width:none}.finds>div{flex:0 0 84%;scroll-snap-align:start;background:#ffffff73;border:0;border-radius:14px;padding:18px}
+.best .board{display:none}.best .talk{height:auto;min-height:130px;max-height:340px}.keys{min-height:0}
+.b24{gap:20px}.jobs{margin-top:0}
+.price:not(.open) li:nth-child(n+6){display:none}.all{display:flex;width:100%;justify-content:center;margin-top:20px}.price.open~.all{display:none}
+.price li{gap:16px}.pp{white-space:normal;text-align:right;max-width:104px;flex:none}
+.ai{gap:24px}.aib{min-height:372px}.contact{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<i class="bar" aria-hidden="true"></i>
+<nav class="wrap nav"><a class="logo" href="#top"><svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true"><rect x="0" y="0" width="10" height="8" rx="2.5" fill="#c9431f"/><path d="M5 8v4a4 4 0 0 0 4 4h6" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="16" y="12" width="10" height="8" rx="2.5" fill="#1d7f57"/></svg>Иван, техспец</a><div class="links"><a href="#skills">Навыки</a><a href="#cases">Кейсы</a><a href="#exp">Опыт</a><a href="#price">Цены</a></div><a class="btn sm" href="https://t.me/ivan_v_v05">Написать</a></nav>
+
+<header class="wrap hero" id="top">
+<div class="ht">
+<h1>Настраиваю онлайн-школу от заявки до открытого урока</h1>
+<p class="lead">GetCourse, чат-боты, рассылки, вебинары, Tilda и CRM. Перед сдачей сам прохожу путь ученика и отдаю инструкцию.</p>
+<p class="acts"><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a><a class="btn ghost" href="#cases">Смотреть кейсы</a></p>
+<p class="note"><span>Меня зовут Иван. Собираю для онлайн-школ запуски в GetCourse, ботов в Salebot, рассылки и вебинары. За плечами больше трёх лет техподдержки и автоматизации: Wildberries, <span class="nb">Т-Банк</span>.</span></p>
+</div>
+<div class="who">
+<img src="foto-ivan.webp" width="720" height="900" alt="Иван, технический специалист онлайн-школ" fetchpriority="high">
+<div class="node start"><b>Запись на вебинар</b></div>
+<div class="node msg"><b>Оплата прошла</b></div>
+<div class="node wait"><b>Уроки открыты</b></div>
+</div>
+</header>
+
+<main class="wrap">
+<section class="path" aria-labelledby="pt">
+<div><h2 id="pt">Человек оставил заявку. Дальше всё идёт само</h2>
+<p class="sub">Письма, напоминания и доступ к урокам уходят без сотрудника. Нажмите «Не оплатил» и посмотрите вторую ветку.</p></div>
+<figure class="canvas">
+<div class="flow">
+<div class="node start"><b>Запись на вебинар</b><span>заказ на 0 ₽, метки рекламы сохранены</span></div>
+<i class="wire"></i>
+<div class="node msg"><b>Письмо со ссылкой и два напоминания</b><span class="ok">доставлены</span></div>
+<i class="wire"></i>
+<div class="node msg"><b>Заказ курса</b><span>1 990 ₽</span></div>
+<i class="wire"></i>
+<fieldset class="node cond"><legend>Оплачен за час?</legend><label><input type="radio" name="pay" id="yes" checked><span>Оплатил</span></label><label><input type="radio" name="pay" id="no"><span>Не оплатил</span></label></fieldset>
+<svg class="fork" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><path class="fy" d="M50 0V16H25V32"/><path class="fn" d="M50 0V16H75V32"/></svg>
+<div class="br"><div class="by"><div class="node msg"><b>Письмо: доступ к курсу</b><span class="ok">доставлено</span></div><i class="wire"></i><div class="node done"><b>Уроки открыты</b><span>до оплаты были закрыты</span></div></div>
+<div class="bn"><div class="node msg"><b>Письмо: заказ ждёт оплаты</b><span class="ok">доставлено</span></div><i class="wire"></i><div class="node wait"><b>Ждём ещё 3 дня</b><span>потом процесс закроется</span></div></div></div>
+</div>
+<figcaption>Процесс из <a href="cases/17-polnyy-zapusk-getcourse.html">кейса о полном запуске</a>, собран и пройден в GetCourse</figcaption>
+</figure>
+</section>
+
+<section id="skills" aria-labelledby="sk">
+<h2 id="sk">Что беру на себя в онлайн-школе</h2>
+<p class="sub">Всю техническую часть: от первой заявки до ответа ученику, у которого не открылся урок.</p>
+<div class="tape"><div><span>GetCourse</span><span>Salebot</span><span>Tilda</span><span>ИИ-боты</span><span>Bizon365</span><span>Битрикс24</span><span>amoCRM</span><span>Telegram</span><span>BotHelp</span><span>NotiSend</span><span>REST API</span><span>Вебхуки</span><span>Python</span><span>SQL</span><span>Kinescope</span><span>OBS</span><span>Senler</span><span>MAX</span></div><div aria-hidden="true"><span>GetCourse</span><span>Salebot</span><span>Tilda</span><span>ИИ-боты</span><span>Bizon365</span><span>Битрикс24</span><span>amoCRM</span><span>Telegram</span><span>BotHelp</span><span>NotiSend</span><span>REST API</span><span>Вебхуки</span><span>Python</span><span>SQL</span><span>Kinescope</span><span>OBS</span><span>Senler</span><span>MAX</span></div></div>
+<details class="sk"><summary class="btn"><span class="a">Показать навыки</span><span class="b">Скрыть навыки</span></summary>
+<ul class="skills">
+<li><h3>GetCourse</h3><p>Продукты, предложения, заказы и рассрочка. Процессы, сегменты, уроки, доступы, дашборды</p><p class="tl">Формы, виджеты, вызов URL, API</p></li>
+<li><h3>Запуски и вебинары</h3><p>Регистрация, комната, напоминания, эфир, запись и автовебинар</p><p class="tl">Bizon365, OBS, YouTube, Kinescope</p></li>
+<li><h3>Чат-боты</h3><p>Заявки, прогрев, напоминания, выдача материалов, ответы ученикам</p><p class="tl">Salebot, BotHelp, Senler, Telegram, MAX</p></li>
+<li><h3>Рассылки</h3><p>Письма и SMS по событиям, настройка домена, чтобы письма доходили</p><p class="tl">NotiSend, SMS Aero, SPF, DKIM, DMARC</p></li>
+<li><h3>Сайты и формы</h3><p>Страницы записи и продажи, домен, заявки сразу в GetCourse</p><p class="tl">Tilda, HTML, CSS, DNS, SSL</p></li>
+<li><h3>CRM и продажи</h3><p>Воронки, задачи менеджерам, телефония, перенос базы без дублей</p><p class="tl">Битрикс24, amoCRM</p></li>
+<li><h3>Интеграции</h3><p>Связываю сервисы, чтобы данные не переносили руками</p><p class="tl">REST API, вебхуки, JSON, XML, Postman, Swagger, Python</p></li>
+<li><h3>Аналитика</h3><p>Откуда пришли заявки и оплаты, где теряются люди</p><p class="tl">UTM-метки, SQL, DBeaver, Streamlit, Grafana</p></li>
+<li><h3>Поддержка учеников</h3><p>Не пришло письмо, не открылся урок, не прошла оплата. Инструкции и база ответов</p><p class="tl">HelpDesk, Jira, Confluence</p></li>
+<li><h3>Поиск сбоев</h3><p>Нахожу причину по логам и запросам, а не наугад</p><p class="tl">DevTools, логи, SQL-запросы</p></li>
+<li><h3>Схемы и ТЗ</h3><p>Рисую процесс, согласую с вами, ставлю задачи разработчикам и принимаю работу</p><p class="tl">BPMN, техническое задание, чек-листы</p></li>
+<li><h3>ИИ-боты</h3><p>Свой бот поддержки на выбранной модели: база знаний, передача человеку, запуск на сервере</p><p class="tl">Claude, GPT, GigaChat, YandexGPT, VPS</p></li>
+</ul></details>
+</section>
+
+<section aria-labelledby="run">
+<h2 id="run">Что получает школа: запуск, пройденный до конца</h2>
+<p class="sub">Собрал в GetCourse три страницы, семь писем и два процесса, потом сам прошёл путь ученика. Здесь путь на примере Анны, настоящие экраны GetCourse <a href="cases/17-polnyy-zapusk-getcourse.html">в разборе</a>.</p>
+<p class="swipe">Листайте вбок</p>
+<div class="run">
+<input type="radio" name="run" id="r1" checked><label for="r1">Человек записывается</label><div class="pane"><div class="scr"><div class="sc s1"><div class="s-card"><b class="s-h">5 шагов к первым клиентам</b><span class="s-m">Вебинар 22 февраля в 19:00 по Москве</span><div class="s-f"><small>Имя</small><span class="ty" style="--d:0.2s">Анна</span></div><div class="s-f"><small>Почта</small><span class="ty" style="--d:0.6s">anna@example.com</span></div><div class="s-btn press" style="--d:1.2s">Записаться</div></div><div class="s-toast up " style="--d:1.5s"><b>Новый заказ на 0 ₽</b><span>Анна, вебинар 22 февраля</span><span>Источник: ВКонтакте</span></div></div></div><p>Форма создаёт заказ на 0 ₽ и сохраняет метки рекламы. Потом видно, с какого объявления пришёл каждый.</p><p class="st ok">Заказ создан, метки записались</p></div>
+<input type="radio" name="run" id="r2"><label for="r2">Получает письмо со ссылкой</label><div class="pane"><div class="scr"><div class="sc s2"><div class="s-card up" style="--d:.1s"><span class="s-m">Кому: anna@example.com</span><b class="s-h">Вы записаны: 22 февраля в 19:00 по Москве</b><p>Здравствуйте, <mark class="ty" style="--d:.7s">Анна</mark>!</p><p>За час и за 15 минут до начала пришлём напоминание.</p><div class="s-btn up" style="--d:1.1s">Войти в комнату</div></div><div class="s-toast up " style="--d:1.5s"><b>Доставлено</b><span>Имя и ссылка подставились сами</span></div></div></div><p>Письмо уходит сразу после записи. Имя и ссылка на эфир подставляются сами.</p><p class="st ok">Письмо доставлено</p></div>
+<input type="radio" name="run" id="r3"><label for="r3">Не забывает про эфир</label><div class="pane"><div class="scr"><div class="sc s3"><div class="s-list"><div class="s-n up " style="--d:0.1s"><time>18:00</time><p><b>Через час начинаем: ссылка на эфир</b><span>письмо всем, кто записался</span></p></div><div class="s-n up " style="--d:0.6s"><time>18:45</time><p><b>Начинаем через 15 минут, комната открыта</b><span>письмо всем, кто записался</span></p></div><div class="s-n up live" style="--d:1.1s"><time>19:00</time><p><b>Эфир</b><span>GetCourse запоминает, кто пришёл</span></p></div><div class="s-two"><div class="s-n up " style="--d:1.6s"><time>11:00</time><p><b>Был на эфире</b><span>«Что делать дальше»</span></p></div><div class="s-n up " style="--d:1.8s"><time>11:00</time><p><b>Не пришёл</b><span>«Коротко о главном»</span></p></div></div></div></div></div><p>Напоминания за час и за 15 минут. На следующий день пришедшие и пропустившие получают разные письма.</p><p class="st ok">Напоминания доставлены</p></div>
+<input type="radio" name="run" id="r4"><label for="r4">Оформляет заказ</label><div class="pane"><div class="scr"><div class="sc s4"><div class="s-card up" style="--d:.1s"><span class="s-m">Ваш заказ</span><b class="s-h">Курс «Старт техспеца»</b><p>Два урока, доступ сразу после оплаты</p><b class="s-sum">1 990 ₽</b><div class="s-btn">Оплатить</div></div><div class="s-col"><div class="s-toast up " style="--d:0.8s"><b>Заказ создан</b><span>Процесс ждёт оплату один час</span></div><div class="s-toast up warn" style="--d:1.5s"><b>Оплаты нет</b><span>Ушло письмо «Заказ ждёт оплаты» со ссылкой</span></div></div></div></div><p>Если за час не оплатил, приходит одно напоминание со ссылкой на оплату.</p><p class="st ok">Заказ на 1 990 ₽ создан, напоминание доставлено</p></div>
+<input type="radio" name="run" id="r5"><label for="r5">Сразу попадает в уроки</label><div class="pane"><div class="scr"><div class="sc s5"><div class="s-card"><b class="s-h">Курс «Старт техспеца»</b><div class="s-l"><i>1</i><p><b>Путь ученика</b><span>от заявки до доступа</span></p><em class="shut" style="--d:1.1s">Закрыт</em><em class="open up" style="--d:1.1s">Открыт</em></div><div class="s-l"><i>2</i><p><b>Рассылки на вебинар</b><span>кому и когда</span></p><em class="shut" style="--d:1.5s">Закрыт</em><em class="open up" style="--d:1.5s">Открыт</em></div></div><div class="s-toast up good" style="--d:0.5s"><b>Оплата прошла, курс открыт</b><span>Письмо Анне ушло само</span></div></div></div><p>Доступ даёт сама покупка. Даже если письмо не дойдёт, курс у ученика откроется.</p><p class="st ok">До оплаты закрыто, после открылись оба урока</p></div>
+<input type="radio" name="run" id="r6"><label for="r6">А вы видите каждый шаг</label><div class="pane"><div class="scr"><div class="sc s6"><div class="s-card"><b class="s-h">История: Анна</b><div class="s-r up " style="--d:0.1s"><i></i><b>Письмо 1: запись</b><span>отправлено</span></div><div class="s-r up " style="--d:0.4s"><i></i><b>Письмо 2: за час</b><span>отправлено</span></div><div class="s-r up " style="--d:0.7s"><i></i><b>Письмо 3: за 15 минут</b><span>отправлено</span></div><div class="s-r up q" style="--d:1s"><i></i><b>Был на эфире?</b><span>нет</span></div><div class="s-r up " style="--d:1.3s"><i></i><b>Письмо 7: не были</b><span>отправлено</span></div><div class="s-r up end" style="--d:1.6s"><i></i><b>Процесс завершён</b><span>готово</span></div></div></div></div><p>История процесса показывает, что и когда ушло человеку. Если что-то сломается, место видно сразу.</p><p class="st ok">Десять шагов, четыре письма отправлены</p></div>
+</div>
+<div class="more"><button class="btn" type="button" id="vopen">Смотреть видео, 28 секунд</button><a href="cases/17-polnyy-zapusk-getcourse.html">Весь разбор</a></div>
+<dialog id="vd" aria-label="Видео: запуск в GetCourse"><video src="video/zapusk.mp4" poster="video/zapusk.jpg" width="1280" height="720" controls muted playsinline preload="none"></video><form method="dialog"><button class="btn">Закрыть</button></form></dialog>
+</section>
+
+<section class="color" aria-labelledby="find">
+<h2 id="find">Что я ловлю до запуска</h2>
+<p class="sub">Всё это нашлось на моих проверках. На живом запуске об этом узнали бы ученики.</p>
+<p class="swipe">Листайте вбок</p>
+<div class="finds">
+<div><h3>«На эфире никого не было»</h3><p>GetCourse записывает минуты просмотра, только когда зритель вышел. Проверка во время эфира показала бы пустой зал, и все получили бы письмо «вы пропустили».</p><p class="fix">Проверяю на следующий день в 11:00</p></div>
+<div><h3>Эфир перенесли, а письма нет</h3><p>Если сменить время в процессе, те, кто уже ждёт, получат напоминание по старому времени.</p><p class="fix">Продолжаю такие заказы вручную</p></div>
+<div><h3>Два письма об одном и том же</h3><p>GetCourse сам шлёт «Заказ принят» и квитанцию. Вместе с письмами процесса выходит дубль.</p><p class="fix">Сверяю системные письма перед запуском</p></div>
+</div>
+</section>
+
+<section aria-labelledby="best">
+<h2 id="best">Спросите бота сами</h2>
+<p class="sub">Он закрывает простые вопросы учеников, а про возврат денег не спорит и зовёт человека. Ответы взяты из моего бота в Salebot.</p>
+<div class="best">
+<div class="chat"><div class="talk" id="talk" aria-live="polite"><p class="me">Хочу вернуть деньги</p><p class="bot">Понял, зову человека. Напишите, пожалуйста, e-mail, на который оформлено обучение.</p></div><div class="keys" id="keys"></div><div class="cap"><h3>Бот поддержки учеников</h3><p><a href="cases/14-podderzhka-uchenikov.html">Как он устроен</a></p></div></div>
+<a class="board" href="cases/10-getcourse-vebinar-doska-po-vremeni.html"><div class="scn"><div class="sc bd"><div class="s-cols"><div><span>до 30 мин</span><p class="up" style="--d:0.3s"><b>Олег</b>9 мин</p></div><div><span>30–59</span><p class="up" style="--d:0.7s"><b>Мария</b>42 мин</p></div><div><span>60–89</span><p class="up" style="--d:1.1s"><b>Игорь</b>75 мин</p></div><div><span>90 и более</span><p class="up" style="--d:1.5s"><b>Вера</b>100 мин</p><p class="up" style="--d:1.8s"><b>Лена</b>96 мин</p></div></div></div></div><div class="cap"><h3>Заявки с вебинара по времени просмотра</h3><p>Заказ сам встаёт в нужную колонку. Менеджер видит, кто досидел до конца, а кто зашёл на минуту.</p></div></a>
+</div>
+</section>
+
+<section id="ai" aria-labelledby="aih">
+<div class="ai">
+<div class="ait"><h2 id="aih">Соберу своего <span class="nb">ИИ-бота</span> поддержки. Он отвечает 24/7</h2>
+<p class="sub">Подключу ИИ-модель, которую выберете, дам ей базу знаний школы и разверну бота на сервере. Ночью и в выходные ученик тоже получит ответ.</p>
+<fieldset class="models"><legend>На какой модели</legend><label><input type="radio" name="ai" value="Claude" checked><span>Claude</span></label><label><input type="radio" name="ai" value="GPT"><span>GPT</span></label><label><input type="radio" name="ai" value="GigaChat"><span>GigaChat</span></label><label><input type="radio" name="ai" value="YandexGPT"><span>YandexGPT</span></label><label><input type="radio" name="ai" value="DeepSeek"><span>DeepSeek</span></label></fieldset>
+<ul class="ail"><li>Отвечает по материалам школы. Если ответа в них нет, зовёт человека</li><li>Возврат, жалобу и слово «оператор» сразу передаёт сотруднику</li><li>После сбоя или перезагрузки сервера запускается сам</li></ul>
+<p class="acts"><a class="btn" href="https://t.me/ivan_v_v05">Обсудить бота</a></p>
+<p class="note">Сервер и доступ к модели оформляем на вас, их стоимость посчитаю заранее.</p></div>
+<div class="aib" id="aib" aria-label="Пример: как бот отвечает ученику ночью">
+<div class="aih"><time id="ait">03:12</time><span>сервер работает</span></div>
+<p class="q" id="aiq">Где запись вебинара?</p>
+<ol class="hop"><li>База знаний</li><li id="aim">Claude</li><li>Ответ</li></ol>
+<p class="an" id="aia">Запись в уроке 1, вкладка «Материалы». Входите с почтой, на которую покупали курс.</p>
+</div>
+</div>
+</section>
+
+<section id="exp" aria-labelledby="ex">
+<div class="b24">
+<h2 id="ex">Больше трёх лет в поддержке и автоматизации</h2>
+<div>
+<ul class="jobs">
+<li><h3>Решения для онлайн-школ</h3><p>Собрал запуск в GetCourse от записи до уроков, боты в Salebot, рассылки, вебинары, отчёт по каналам. <a href="#cases">Посмотреть все</a></p></li>
+<li><h3>Wildberries, технический специалист</h3><p>Связывал внутренние сервисы через API и вебхуки, перенёс данные в CRM без потерь и дублей. Администрировал три портала Битрикс24 и телефонию. Вёл инструкции и чек-листы, после них подразделения реже спрашивали одно и то же.</p></li>
+<li><h3>Т-Банк, первая линия поддержки</h3><p>Помогал клиентам в чатах и по телефону, держал сроки ответа.</p></li>
+</ul>
+<p class="fix">Школе это даёт понятные ответы ученикам, связанные сервисы и меньше одинаковых вопросов.</p>
+</div>
+</div>
+</section>
+
+<section id="cases" aria-labelledby="all">
+<h2 id="all">Посмотрите, как это собрано</h2>
+<p class="sub">Собрал сам. Внутри каждого задача, решение, схема или файлы, которые можно открыть.</p>
+<div class="list">
+<details id="k17"><summary><span class="ct">Полный запуск в GetCourse: от записи до доступа</span><span class="cg">GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Провести человека от записи на вебинар до уроков без ручной работы сотрудника.</p>
+<p><b>Решение.</b> Три страницы, семь писем и два процесса. Напоминания уходят за час и за 15 минут. После эфира пришедшие и пропустившие получают разные письма. После оплаты доступ открывает сама покупка.</p>
+<ul><li><a href="cases/17-polnyy-zapusk-getcourse.html">Разбор кейса</a></li><li><a href="email/polnyy-zapusk-pisma.html">Тексты семи писем</a></li><li><a href="screens/getcourse-10-stranica-zapisi.png">Страница записи</a></li><li><a href="screens/getcourse-12-stranica-zakaza.png">Страница заказа</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="schemes/polnyy-zapusk-getcourse.svg" alt="Схема пути ученика: запись, письма, эфир, заказ, оплата, доступ"><figcaption>Путь ученика целиком</figcaption></figure>
+<figure><img loading="lazy" src="screens/getcourse-08-process-zapis.png" alt="Процесс записи и напоминаний в редакторе GetCourse"><figcaption>Процесс записи и напоминаний</figcaption></figure>
+<figure><img loading="lazy" src="screens/getcourse-09-process-oplata.png" alt="Процесс оплаты и доступа в редакторе GetCourse"><figcaption>Процесс оплаты и доступа</figcaption></figure></div></div></details>
+<details id="k14"><summary><span class="ct">Поддержка учеников: бот и передача человеку</span><span class="cg">Salebot + ИИ</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Снять с куратора повторяющиеся вопросы и не дать боту спорить о возвратах.</p>
+<p><b>Решение.</b> Готовые ответы на частые проблемы, ИИ отвечает только по базе знаний. На словах «возврат» и «оператор» ИИ отключается, сотрудник получает задачу.</p>
+<ul><li><a href="cases/14-podderzhka-uchenikov.html">Разбор кейса</a></li><li><a href="checklists/podderzhka-uchenikov.html">Регламент ответов</a></li><li><a href="salebot/14-podderzhka-uchenikov.json">Воронка (JSON)</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="schemes/podderzhka-uchenikov.svg" alt="Схема поддержки: простые вопросы сверху, передача человеку снизу"><figcaption>Схема поддержки: простые вопросы сверху, передача человеку снизу</figcaption></figure>
+<figure><img loading="lazy" src="screens/salebot-06-podderzhka-shema.png" alt="Бот поддержки в конструкторе Salebot"><figcaption>Тот же бот в конструкторе Salebot</figcaption></figure></div></div></details>
+<details id="k13"><summary><span class="ct">Регистрация в MAX и Telegram одним ботом</span><span class="cg">Salebot + GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Записывать на вебинар из двух мессенджеров и видеть источник в GetCourse.</p>
+<p><b>Решение.</b> Один сценарий на оба канала, проверка почты и телефона с повтором. Бот определяет мессенджер и создаёт в GetCourse заказ на 0 ₽ с нужной меткой.</p>
+<ul><li><a href="cases/13-registraciya-max-telegram.html">Разбор кейса</a></li><li><a href="salebot/13-registraciya-max-telegram.json">Воронка (JSON)</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="schemes/max-telegram-registraciya.svg" alt="Схема регистрации: вопросы в одну линию, ошибки возвращают к вопросу"><figcaption>Схема регистрации: вопросы в одну линию, ошибки возвращают к вопросу</figcaption></figure></div></div></details>
+<details id="k10"><summary><span class="ct">GetCourse: заказы с вебинара по доске по времени просмотра</span><span class="cg">GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Раскладывать нулевые заказы (регистрации на эфир) по доске по тому, сколько минут человек смотрел вебинар.</p>
+<p><b>Решение.</b> Автовебинар со сценарием на 100 минут и процесс на доске заказов. Заказ сам встаёт на нужный этап, а если данных о просмотре нет, менеджер получает уведомление.</p>
+<ul><li><a href="cases/10-getcourse-vebinar-doska-po-vremeni.html">Разбор кейса</a></li><li><a href="schemes/getcourse-vebinar-doska.svg">Схема</a></li><li><a href="screens/getcourse-07-vebinar-doska-process.jpg">Скриншот: вся схема процесса</a></li></ul>
+</div></div></details>
+<details id="k9"><summary><span class="ct">Вебхук об оплате: GetCourse пишет клиенту в бот</span><span class="cg">GetCourse + Salebot</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> После оплаты заказа отправлять клиенту сообщение в Telegram-боте.</p>
+<p><b>Решение.</b> Процесс GetCourse с операцией «Вызвать URL» шлёт вебхук в Salebot; клиент находится по доп. полю sb_id, блоки ловят условие «getcourse paid» и «getcourse partial».</p>
+<ul><li><a href="cases/09-vebhuk-oplata-getcourse-bot.html">Разбор кейса</a></li><li><a href="schemes/getcourse-webhook.svg">Схема</a></li><li><a href="checklists/getcourse-vebhook-oplata.html">Чек-лист</a></li><li><a href="screens/getcourse-01-process-scheme.jpg">Скриншот: процесс</a></li><li><a href="screens/getcourse-03-zakaz-oplachen.jpg">Скриншот: заказ</a></li><li><a href="screens/getcourse-05-priemnik-zapros.jpg">Скриншот: запрос на приёмнике</a></li><li><a href="salebot/04-vebhook-oplata-getcourse.json">Блоки бота (JSON)</a></li></ul>
+</div></div></details>
+<details id="k16"><summary><span class="ct">Аналитика запуска: откуда пришли деньги</span><span class="cg">GetCourse + отчёт</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Понять, какой канал приносит оплаты, а не только регистрации.</p>
+<p><b>Решение.</b> Метки сохраняются в заказе, скрипт сводит регистрации, приход на эфир, оплаты и расход. На условных цифрах VK дал 140 регистраций и продажу за 14 000 ₽, Telegram — 90 регистраций и продажу за 4 500 ₽.</p>
+<ul><li><a href="cases/16-analitika-zapuska.html">Разбор и таблица</a></li><li><a href="checklists/analitika-metki.html">Чек-лист меток</a></li><li><a href="tools/otchet_po_metkam.py">Скрипт отчёта</a></li></ul>
+</div></div></details>
+<details class="rest" id="rest"><summary><span class="ct">Показать остальные кейсы</span></summary>
+<details id="k7"><summary><span class="ct">Лендинг вебинара на Tilda</span><span class="cg">Tilda</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Страница записи на бесплатный вебинар по ТЗ: шапка, проблема, программа, спикер, форма записи, вопросы и ответы, футер.</p>
+<p><b>Решение.</b> Страница собрана вручную в редакторе Tilda из блоков: заголовок и подзаголовок, три пункта программы, текст спикера, форма с полями «Имя», «Телефон» и обязательным чекбоксом согласия, блок из четырёх вопросов и ответов, футер с политикой.</p>
+<ul><li><a href="tz/tilda-lending-vebinara.html">ТЗ лендинга</a></li></ul>
+</div></div></details>
+<details id="k1"><summary><span class="ct">Автовебинарная воронка в Telegram-боте</span><span class="cg">Salebot</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Принять регистрацию на вебинар в боте, проверить телефон, выдать чек-лист подписчикам канала, напомнить и довести до оффера.</p>
+<p><b>Решение.</b> 12 блоков и 12 стрелок: регистрация с проверкой телефона регулярным выражением, возврат к вопросу при ошибке, подписка на канал, цепочка таймеров (напоминание, старт, оффер, дожим). Ссылки вынесены в константы проекта.</p>
+<ul><li><a href="cases/01-avtovebinar-telegram.html">Разбор кейса и схема</a></li><li><a href="salebot/01-avtovebinar-telegram.json">Файл воронки (JSON для Salebot)</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="screens/salebot-01-voronka-registracii.png" alt="Воронка регистрации в конструкторе Salebot"><figcaption>Скрин из конструктора Salebot: проверка телефона регулярным выражением, таймеры «через 20/40 минут».</figcaption></figure>
+<figure><img loading="lazy" src="screens/salebot-02-slozhnaya-vyrovnena.jpg" alt="Сложная воронка в Salebot после выравнивания"><figcaption>Скрин из живого конструктора Salebot: блоки выровнены по сетке, таймерная цепочка в один ряд.</figcaption></figure>
+<figure><img loading="lazy" src="screens/salebot-03-taymery-pereborka.jpg" alt="Сложная воронка в Salebot: ряд таймеров пересобран"><figcaption>Скрин из конструктора Salebot: ряд таймеров после чек-листа собран в одну линию, ветки убраны.</figcaption></figure>
+<figure><img loading="lazy" src="screens/salebot-05-avtovebinar-registraciya.jpg" alt="Воронка регистрации на автовебинар в Salebot"><figcaption>Скрин из живого Salebot: лист «Регистрация на вебинар» — ввод телефона, регулярка, таймеры 20 и 40 мин, ветки повтора.</figcaption></figure>
+<figure><img loading="lazy" src="schemes/complex.svg" alt="Схема воронки"><figcaption>Аккуратная схема сложной воронки: проверка телефона, ветка подписки, цепочка таймеров.</figcaption></figure></div></div></details>
+<details id="k2"><summary><span class="ct">Простой бот-заявка</span><span class="cg">Salebot</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Собрать имя, возраст, телефон и удобное время звонка.</p>
+<p><b>Решение.</b> Бот за 9 блоков: валидация цифр и телефона, обработка ошибок петлёй, данные в переменных клиента.</p>
+<ul><li><a href="cases/02-prostoy-bot-zayavka.html">Разбор кейса</a></li><li><a href="salebot/02-prostoy-bot-zayavka.json">Файл воронки</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="schemes/simple.svg" alt="Схема воронки"><figcaption>Схема простой воронки: вопросы, проверка возраста и телефона, повтор при ошибке.</figcaption></figure>
+<figure><img loading="lazy" src="screens/salebot-04-prostoy-bot-zayavka.jpg" alt="Простая воронка в конструкторе Salebot"><figcaption>Скрин из конструктора Salebot: вопросы слева направо, регулярки на стрелках, ошибки под основной линией.</figcaption></figure></div></div></details>
+<details id="k8"><summary><span class="ct">Заявка из бота в GetCourse через API</span><span class="cg">Salebot + GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Передавать заявки из Telegram-бота в GetCourse как пользователей.</p>
+<p><b>Решение.</b> Бот собирает имя, e-mail и телефон с проверкой регулярками, в финальном блоке вызывает getcourse_add_user; ключ API лежит в константах проекта.</p>
+<ul><li><a href="cases/08-zayavka-bot-getcourse-api.html">Разбор кейса</a></li><li><a href="schemes/zayavka-v-getcourse.svg">Схема</a></li><li><a href="salebot/03-zayavka-v-getcourse.json">Воронка (JSON)</a></li></ul>
+</div></div></details>
+<details id="k6"><summary><span class="ct">Продажи на GetCourse: продукт, предложения, процессы</span><span class="cg">GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Настроить продажу курса с рассрочкой, контролем оплат менеджером и передачей заказов в CRM.</p>
+<p><b>Решение.</b> Продукт и два предложения, частичная оплата с временным доступом, процесс обработки заказов, три процесса для интеграции с amoCRM.</p>
+<ul><li><a href="cases/06-getcourse-nastroyka.html">Разбор кейса</a></li><li><a href="schemes/getcourse-sales.svg">Схема пути заказа</a></li><li><a href="checklists/getcourse-prodazhi.html">Чек-лист настройки</a></li></ul>
+</div></div></details>
+<details id="k15"><summary><span class="ct">Заказы из GetCourse в amoCRM без дублей</span><span class="cg">GetCourse + amoCRM</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Создавать сделку по заказу и двигать её после каждой оплаты.</p>
+<p><b>Решение.</b> Четыре процесса GetCourse, передача через Vakas-tools, контакт ищется по почте и телефону, сделка по номеру заказа. Отдельный процесс ловит второй платёж.</p>
+<ul><li><a href="cases/15-getcourse-amocrm.html">Разбор кейса</a></li><li><a href="checklists/getcourse-amocrm.html">Чек-лист запуска</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="schemes/getcourse-amocrm.svg" alt="Схема передачи: четыре события заказа, правила, контакт и сделка"><figcaption>Схема передачи: четыре события заказа, правила, контакт и сделка</figcaption></figure></div></div></details>
+<details id="k11"><summary><span class="ct">Закрытый клуб: проверка подписки на канал</span><span class="cg">Salebot</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Выдавать ссылку в закрытый клуб только подписчикам канала.</p>
+<p><b>Решение.</b> Просьба подписаться, проверка, при отказе возврат к проверке, ссылка из константы, правила через сутки.</p>
+<ul><li><a href="cases/11-zakrytyy-klub-proverka-podpiski.html">Разбор кейса</a></li><li><a href="schemes/club-subscription.svg">Схема</a></li><li><a href="checklists/klub-proverka-podpiski.html">Чек-лист</a></li><li><a href="salebot/11-zakrytyy-klub-proverka-podpiski.json">Воронка (JSON)</a></li></ul>
+</div></div></details>
+<details id="k3"><summary><span class="ct">Цепочка e-mail-рассылок на вебинар</span><span class="cg">Рассылки</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Подготовить письма от регистрации до оффера после эфира.</p>
+<p><b>Решение.</b> Шесть писем в формате ТЗ: номер и транспорт, база, время МСК, тема, тело, кнопка с цветом, правила именования картинок.</p>
+<ul><li><a href="cases/03-email-rassylka-vebinara.html">Разбор кейса</a></li><li><a href="email/webinar-chain.html">Тексты шести писем</a></li></ul>
+</div></div></details>
+<details id="k4"><summary><span class="ct">Домен, почта и доставляемость</span><span class="cg">Инфраструктура</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> С нуля поднять домен, корпоративную почту и сервис рассылок так, чтобы письма не попадали в спам.</p>
+<p><b>Решение.</b> Пошаговый порядок: домен на reg.ru, подтверждение и MX, домен в NotiSend (6 DNS-записей), Postmaster и FBL, проверка в Mail-Tester.</p>
+<ul><li><a href="cases/04-domen-pochta-rassylki.html">Разбор кейса</a></li><li><a href="checklists/domen-pochta-rassylki.html">Чек-лист</a></li></ul>
+</div></div></details>
+<details id="k5"><summary><span class="ct">Вебинар «под ключ»</span><span class="cg">Вебинары</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Подготовить связку и провести эфир на 300–500 человек.</p>
+<p><b>Решение.</b> Регламент: требования к оборудованию, настройка OBS, YouTube и комнаты Bizon365, порядок запуска и остановки, действия при сбое.</p>
+<ul><li><a href="cases/05-vebinar-pod-klyuch.html">Разбор кейса</a></li><li><a href="checklists/vebinar-regulament.html">Регламент и чек-лист</a></li></ul>
+</div></div></details>
+<details id="k12"><summary><span class="ct">ИИ в технической работе: что делегирую и как проверяю</span><span class="cg">Подход</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Собирать воронки быстрее и не отдавать заказчику непроверенное.</p>
+<p><b>Решение.</b> ИИ готовит заготовки (схема, JSON, тексты), я проверяю функции сервиса по документации, прохожу путь пользователя.</p>
+<ul><li><a href="cases/12-ii-v-tehnicheskoy-rabote.html">Разбор кейса</a></li><li><a href="checklists/ii-proverka-rezultata.html">Чек-лист проверки</a></li></ul>
+</div></div></details>
+</details></div>
+</section>
+
+<section id="price" aria-labelledby="pr">
+<h2 id="pr">Услуги и цены</h2>
+<p class="sub">Точную цену и срок называю после ТЗ, до начала работы.</p>
+<ul class="price">
+<li><span class="pn">Запуск школы под ключ<small>Настройка GetCourse, страница записи, вебинар, письма, оплата и доступ к урокам</small></span><span class="pp">от 35 000 ₽</span></li>
+<li><span class="pn">Сопровождение школы<small>Текущие задачи, запуски и вопросы учеников. Объём часов фиксируем заранее</small></span><span class="pp">от 20 000 ₽ в&nbsp;месяц</span></li>
+<li><span class="pn">Простой чат-бот<small>Заявка или запись с проверкой телефона и почты</small></span><span class="pp">от 5 000 ₽</span></li>
+<li><span class="pn">Свой ИИ-бот поддержки<small>База знаний, выбранная модель, сервер, передача сложных вопросов человеку</small></span><span class="pp">по ТЗ</span></li>
+<li><span class="pn">Автовебинарная воронка в Telegram<small>Регистрация, напоминания, предложение после эфира</small></span><span class="pp">от 15 000 ₽</span></li>
+<li><span class="pn">Закрытый клуб по подписке в Telegram<small>Проверка подписки, выдача ссылки</small></span><span class="pp">от 15 000 ₽</span></li>
+<li><span class="pn">Базовая настройка GetCourse<small>Продукты, предложения, процессы, доступы</small></span><span class="pp">от 10 000 ₽</span></li>
+<li><span class="pn">Интеграция GetCourse и Salebot<small>Заявки из бота в заказы, сообщение в бот после оплаты</small></span><span class="pp">от 5 000 ₽</span></li>
+<li><span class="pn">Создание и настройка рассылки<small>Письма, расписание, метки</small></span><span class="pp">от 2 000 ₽</span></li>
+<li><span class="pn">Корпоративная почта<small>Домен, SPF, DKIM и DMARC</small></span><span class="pp">от 2 500 ₽</span></li>
+<li><span class="pn">Подключение домена на Tilda<small>DNS и проверка сайта</small></span><span class="pp">от 2 500 ₽</span></li>
+<li><span class="pn">Проведение вебинара<small>OBS, комната, регламент и дежурство в эфире</small></span><span class="pp">от 4 000 ₽</span></li>
+<li><span class="pn">Битрикс24<small>Воронки, бизнес-процессы, вебхуки</small></span><span class="pp">по ТЗ</span></li>
+<li><span class="pn">Отчёт по каналам<small>Откуда приходят заявки и оплаты</small></span><span class="pp">по ТЗ</span></li>
+<li><span class="pn">Передача заказов в CRM<small>Сначала разбираю вашу схему</small></span><span class="pp">по ТЗ</span></li>
+</ul>
+<button class="btn ghost all" type="button" id="allp">Показать все цены</button>
+</section>
+
+<section id="work" aria-labelledby="wk">
+<h2 id="wk">Как проходит работа</h2>
+<ol class="steps">
+<li><h3>ТЗ</h3><p>Созвон или переписка. Письменно фиксирую задачу, срок, доступы и результат.</p></li>
+<li><h3>Схема</h3><p>Рисую блоки, стрелки и условия. Вы согласуете, потом собираю.</p></li>
+<li><h3>Сборка и проверка</h3><p>Прохожу весь путь пользователя и отмечаю результат в чек-листе. Он остаётся у вас.</p></li>
+<li><h3>Передача</h3><p>Инструкция и список того, что нельзя менять. 30 дней бесплатно исправляю свои ошибки.</p></li>
+</ol>
+<p class="sub">Ключи и пароли храню в менеджере паролей и константах сервиса, в чат не пишу.</p>
+</section>
+
+<section id="faq" aria-labelledby="fq">
+<h2 id="fq">Частые вопросы</h2>
+<div class="list faq">
+<details><summary><span class="ct">Сколько времени это займёт?</span></summary><p>Срок называю после ТЗ и фиксирую письменно вместе с ценой, до начала работы.</p></details>
+<details><summary><span class="ct">Как проходит оплата?</span></summary><p>Цену и порядок оплаты согласуем в ТЗ. Если по ходу появятся новые задачи, сначала назову их стоимость, потом начну делать.</p></details>
+<details><summary><span class="ct">Какие доступы понадобятся?</span></summary><p>Для GetCourse хватит отдельного сотрудника с нужными правами, пароль владельца не нужен. После сдачи доступ можно закрыть.</p></details>
+<details><summary><span class="ct">Что входит в гарантию?</span></summary><p>30 дней после сдачи бесплатно исправляю свои ошибки. Новые задачи и изменения на стороне сервисов считаем отдельно.</p></details>
+<details><summary><span class="ct">Смогу ли я потом менять всё сам?</span></summary><p>Да. Отдаю инструкцию, чек-лист проверки и список того, что нельзя трогать. Аккаунты, домен и файлы остаются у вас.</p></details>
+<details><summary><span class="ct">У нас уже всё настроено, но что-то сломалось. Возьмётесь?</span></summary><p>Да. Сначала найду причину и покажу её, потом назову цену исправления.</p></details>
+</div>
+</section>
+
+<section id="contact" class="contact" aria-labelledby="ct">
+<div>
+<h2 id="ct">Расскажите, что нужно настроить и к какому сроку</h2>
+<p>Беру разовые задачи, запуски и постоянное сопровождение.</p>
+<a class="btn" href="https://t.me/ivan_v_v05">Написать @ivan_v_v05</a></div>
+</section>
+</main>
+<nav class="tab" aria-label="Быстрые ссылки"><a href="#skills">Навыки</a><a href="#cases">Кейсы</a><a href="#price">Цены</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></nav>
+<footer class="wrap"><span>Иван, технический специалист онлайн-школ</span></footer>
+<script>
+const otkryt=()=>{const d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){const o=d.parentElement.closest("details");if(o)o.open=true;d.open=true;d.scrollIntoView()}};
+addEventListener("hashchange",otkryt);otkryt();
+</script>
+<script src="zhivo.js"></script>
+</body>
+</html>

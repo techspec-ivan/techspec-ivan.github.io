@@ -1,0 +1,11 @@
+Запрос, пойманный публичным приёмником (requestcatcher.com) от процесса GetCourse «Вызвать url».
+Тестовый аккаунт GetCourse (14-дневный пробный период), заказ #0001 по демо-предложению, платёж «Наличные» 200 руб.
+E-mail и IP убраны.
+
+POST /getcourse_webhook/TEST_KEY?client_id=12345&callback_text=paid&email=<скрыто> HTTP/1.1
+Host: <приёмник>
+Accept: */*
+Content-Length: 0
+Content-Type: application/x-www-form-urlencoded
+
+Время: 2026-12-09 02:55 (+07:00); заказ оплачен вручную в 02:54.

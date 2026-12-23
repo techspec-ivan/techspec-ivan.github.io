@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вебхук об оплате: GetCourse пишет клиенту в бот</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Вебхук об оплате: GetCourse пишет клиенту в бот</h1>
+<blockquote>
+<p>Процесс собран в GetCourse, запрос с данными заказа получен приёмником.</p>
+</blockquote>
+<h2>ТЗ</h2>
+<p>После оплаты заказа в GetCourse клиент сразу получает сообщение в Telegram-боте: при полной оплате ссылка на вход, при частичной (рассрочка) напоминание о втором платеже.</p>
+<h2>Схема</h2>
+<p><code>schemes/getcourse-webhook.svg</code>: оплата заказа → процесс GetCourse «Вызвать URL» → адрес вебхука Salebot → блок бота.</p>
+<h2>Решение</h2>
+<ol>
+<li><strong>Связь клиента.</strong> В <a href="08-zayavka-bot-getcourse-api.html">кейсе о заявке из бота</a> бот записывает в доп. поле GetCourse <code>sb_id</code> значение <code>client_id</code> Salebot. По нему вебхук находит клиента; запасной вариант — email.</li>
+<li><strong>Процесс в GetCourse</strong> по объекту «заказ», операция «Вызвать URL», метод POST. Две ветки по статусу оплаты, в URL разный <code>callback_text</code>:
+  <code>https://chatter.salebot.pro/getcourse_webhook/#{ключ Salebot}?client_id={object.user.sb_id}&amp;callback_text=paid&amp;email={object.user.email}</code></li>
+<li><strong>Блоки в Salebot</strong> с условием «слово getcourse + значение callback_text»: <code>getcourse paid</code> и <code>getcourse partial</code>.</li>
+<li><strong>Ошибки.</strong> Если приёмник не ответил (таймаут 10 секунд), задача уходит в ветку «Ошибка», там уведомление сотруднику.</li>
+</ol>
+<h2>На чём построено</h2>
+<ul>
+<li>Подтверждено документацией: формат адреса <code>getcourse_webhook</code>, параметры <code>client_id</code>, <code>phone</code>, <code>email</code>, <code>callback_text</code>, правило условия блока, метод POST, переменные <code>{object.user.*}</code> для процесса по заказам, таймаут и ветка «Ошибка».</li>
+</ul>
+<h2>Риски</h2>
+<ul>
+<li>Ключ Salebot виден в URL процесса: доступ к процессам только у администраторов.</li>
+<li>Нет <code>sb_id</code> (клиент пришёл не из бота): сообщение найдёт клиента только по email или телефону.</li>
+<li>Тексты со ссылками <code>teach_url</code> и <code>pay_url</code> — константы, значения даёт заказчик.</li>
+</ul>
+<h2>Проверка в GetCourse</h2>
+<p>2026-12-09. Запрос принимал отдельный приёмник.</p>
+<ol>
+<li>Поле пользователя <code>sb_id</code> создано, у пользователя значение <code>12345</code>.</li>
+<li>Процесс по заказам: «Начало» → операция «Вызвать url» (POST), правило вхождения «Оплачен = Да», периодическая проверка, процесс одобрен и запущен.</li>
+<li>Заказ #0001 (200 руб.), ручной платёж «Наличные», статус заказа «Завершён».</li>
+<li>Через несколько минут процесс создал задачу по заказу, приёмник получил запрос: <code>POST /getcourse_webhook/TEST_KEY?client_id=12345&amp;callback_text=paid&amp;email=&lt;скрыто&gt;</code>, переменные <code>{object.user.sb_id}</code> и <code>{object.user.email}</code> подставились, тело <code>application/x-www-form-urlencoded</code>. Лог: <code>screens/getcourse-webhook-request-log.txt</code>.</li>
+</ol>
+<p>Скриншоты (имя, e-mail и IP размыты):</p>
+<ul>
+<li><code>screens/getcourse-01-process-scheme.jpg</code> — схема процесса.</li>
+<li><code>screens/getcourse-02-vyzvat-url.jpg</code> — операция «Вызвать url»: POST, адрес с переменными.</li>
+<li><code>screens/getcourse-03-zakaz-oplachen.jpg</code> — заказ #0001: статус «Завершён», платёж 200 руб.</li>
+<li><code>screens/getcourse-04-zadacha-vypolnena.jpg</code> — задача процесса со статусом «Выполнена».</li>
+<li><code>screens/getcourse-05-priemnik-zapros.jpg</code> — запрос, пойманный приёмником.</li>
+<li><code>screens/getcourse-06-process-finished.jpg</code> — процесс по правилам GetCourse: каждая ветка заканчивается блоком «Завершение процесса», пустых выходов нет.</li>
+</ul>
+<p>Доработка процесса по документации: зелёный выход «Выполнено» ведёт в положительное завершение «Вебхук отправлен»; красный выход «Ошибка» — в операцию «Уведомить сотрудника» и далее в отрицательное завершение «Вебхук не доставлен». Режим «Показать пустые выходы» пустых выходов не показывает. Ветка ошибки собрана, но в работе не прогонялась (запрос из «Тестировать» без галочки «по-настоящему» вернул пустую страницу, результат не подтверждён).</p>
+<p>Вывод: операция «Вызвать url» работает на пробном периоде GetCourse.</p>
+<h2>Проверка на локальном приёмнике (имитация)</h2>
+<p>Приёмник <code>tools/webhook_receiver.py</code> (стандартная библиотека Python, порт 8787) повторяет адрес <code>/getcourse_webhook/&lt;ключ&gt;</code>, печатает метод, параметры и условие блока бота. Скрипт <code>tools/simulate_getcourse_call.sh</code> шлёт POST так же, как процесс GetCourse.</p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Сценарий</th>
+<th>Результат приёмника</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>полная оплата, <code>client_id</code> + <code>email</code></td>
+<td>принято, условие блока <code>getcourse paid</code></td>
+</tr>
+<tr>
+<td>частичная оплата</td>
+<td>принято, условие <code>getcourse partial</code></td>
+</tr>
+<tr>
+<td>клиент не из бота, только <code>email</code></td>
+<td>принято (клиента ищут по email)</td>
+</tr>
+<tr>
+<td>в URL остались <code>{object.user.sb_id}</code></td>
+<td>ошибка: переменные не подставлены</td>
+</tr>
+<tr>
+<td>нет <code>client_id</code>, <code>phone</code>, <code>email</code></td>
+<td>ошибка: клиента не найти</td>
+</tr>
+</tbody>
+</table></div>
+<p>Запуск:</p>
+<pre><code>python3 tools/webhook_receiver.py
+sh tools/simulate_getcourse_call.sh
+</code></pre>
+<p>Чтобы принять реальный вызов из GetCourse, приёмник должен быть доступен из интернета (публичный сервис-приёмник запросов или туннель): с <code>127.0.0.1</code> GetCourse не достучится. Тогда в URL операции «Вызвать URL» ставится его адрес вместо <code>chatter.salebot.pro</code>, а скриншот полученного запроса идёт в <code>screens/</code>.</p>
+<h2>Артефакты</h2>
+<ul>
+<li><code>salebot/04-vebhook-oplata-getcourse.json</code> (2 блока приёма и комментарий).</li>
+<li><code>checklists/getcourse-vebhook-oplata.md</code>.</li>
+<li><code>schemes/getcourse-webhook.svg</code>.</li>
+<li><code>tools/webhook_receiver.py</code>, <code>tools/simulate_getcourse_call.sh</code> — приёмник и имитация вызова.</li>
+</ul>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

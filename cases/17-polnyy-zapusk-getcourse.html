@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Полный запуск в GetCourse: от записи на вебинар до доступа к курсу</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Полный запуск в GetCourse: от записи на вебинар до доступа к курсу</h1>
+<blockquote>
+<p>Три страницы, семь писем и два процесса собраны в GetCourse, путь ученика пройден от записи до уроков.</p>
+</blockquote>
+<h2>Задача</h2>
+<p>Школа проводит вебинар и продаёт на нём курс. Нужно, чтобы человек записался, получил напоминания, пришёл на эфир, оплатил и сразу попал в уроки. Сотрудник вручную ничего не отправляет.</p>
+<h2>Путь ученика</h2>
+<p><a class="z" href="../schemes/polnyy-zapusk-getcourse.svg"><img alt="Схема пути: запись, письма, эфир, заказ, оплата, доступ" src="../schemes/polnyy-zapusk-getcourse.svg" /></a></p>
+<ol>
+<li>Человек заполняет форму. GetCourse создаёт заказ на 0 ₽ и сохраняет в нём метки рекламы.</li>
+<li>Сразу уходит письмо со ссылкой на эфир, потом напоминания за час и за 15 минут.</li>
+<li>На следующий день те, кто был на эфире, и те, кто не пришёл, получают разные письма со ссылкой на курс.</li>
+<li>На странице курса человек оформляет заказ на 1 990 ₽ и переходит к оплате.</li>
+<li>После оплаты открывается тренинг и приходит письмо с доступом. Не оплатил за час: одно напоминание со ссылкой на оплату.</li>
+</ol>
+<h2>Что собрано</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Часть</th>
+<th>Как настроено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Продукт</td>
+<td>«Старт техспеца», даёт доступ к тренингу из двух уроков</td>
+</tr>
+<tr>
+<td>Предложения</td>
+<td>регистрация за 0 ₽ и курс за 1 990 ₽</td>
+</tr>
+<tr>
+<td>Страницы</td>
+<td>запись, «Спасибо», оформление заказа</td>
+</tr>
+<tr>
+<td>Обработчики форм</td>
+<td>создать заказ, сохранить utm-метки в заказ; на записи ещё переход на «Спасибо»</td>
+</tr>
+<tr>
+<td>Вебинар</td>
+<td>23 декабря 2026, 19:00 по Москве</td>
+</tr>
+<tr>
+<td>Письма</td>
+<td>7 штук, <a href="../email/polnyy-zapusk-pisma.html">полные тексты</a></td>
+</tr>
+<tr>
+<td>Процесс 1</td>
+<td>запись, напоминания, письма после эфира</td>
+</tr>
+<tr>
+<td>Процесс 2</td>
+<td>ожидание оплаты, доступ, напоминание</td>
+</tr>
+<tr>
+<td>Дашборд</td>
+<td>регистрации, оплаченные заказы, деньги</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Процесс 1: запись и напоминания</h2>
+<p><a class="z" href="../screens/getcourse-08-process-zapis.png"><img alt="Процесс записи и напоминаний в GetCourse" src="../screens/getcourse-08-process-zapis.png" /></a></p>
+<p>В процесс попадают заказы с предложением за 0 ₽. Если человек записался в 18:30, письмо «за час» ему уже не нужно: процесс уходит по выходу «Таймаут» к следующему напоминанию.</p>
+<p>Проверка «Был на эфире?» стоит на 11:00 следующего дня. В <a href="10-getcourse-vebinar-doska-po-vremeni.html">кейсе о времени просмотра</a> выяснилось, что минуты просмотра появляются только после выхода зрителя. Проверка во время эфира показала бы, что никто не пришёл.</p>
+<h2>Процесс 2: оплата и доступ</h2>
+<p><a class="z" href="../screens/getcourse-09-process-oplata.png"><img alt="Процесс оплаты и доступа в GetCourse" src="../screens/getcourse-09-process-oplata.png" /></a></p>
+<p>Процесс ждёт оплату час. Оплата есть: письмо с доступом. Оплаты нет: напоминание и ещё три дня ожидания. Доступ к урокам выдаёт сама покупка продукта, письмо только сообщает о нём. Поэтому сбой письма не закроет ученику курс.</p>
+<h2>Почему письма разделены на две категории</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Письма</th>
+<th>Категория</th>
+<th>Почему</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5: запись, напоминания, оплата, доступ</td>
+<td>«Уведомления»</td>
+<td>человек сам записался или оформил заказ и ждёт это письмо</td>
+</tr>
+<tr>
+<td>6–7: предложение курса после эфира</td>
+<td>«Общие рассылки»</td>
+<td>это реклама, её получают только давшие согласие</td>
+</tr>
+</tbody>
+</table></div>
+<p>По <a href="https://getcourse.ru/blog/1228995">справке GetCourse</a> «Уведомления» отправляются только из процессов. Поэтому подтверждение записи сделано операцией процесса, а не отдельной рассылкой по сегменту.</p>
+<h2>Страницы и отчёт</h2>
+<p><a class="z" href="../screens/getcourse-10-stranica-zapisi.png"><img alt="Страница записи на вебинар" src="../screens/getcourse-10-stranica-zapisi.png" /></a>
+<a class="z" href="../screens/getcourse-21-zakaz-obrezka.png"><img alt="Страница оформления заказа" src="../screens/getcourse-21-zakaz-obrezka.png" /></a>
+<a class="z" href="../screens/getcourse-23-dashbord-obrezka.png"><img alt="Дашборд запуска" src="../screens/getcourse-23-dashbord-obrezka.png" /></a></p>
+<p>Имя и почта на снимках страниц закрашены.</p>
+<h2>Проверка пути ученика</h2>
+<p>23 декабря 2026 я на время опубликовал страницы, запустил оба процесса и прошёл путь сам. Чтобы не ждать вечера, сдвинул время ожиданий, а после проверки вернул прежнее.</p>
+<p><a class="z" href="../screens/getcourse-16-istoriya-zapisi.png"><img alt="История процесса записи: десять шагов, четыре письма отправлены" src="../screens/getcourse-16-istoriya-zapisi.png" /></a></p>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Запись через форму</td>
+<td>заказ на 0 ₽ создан, открылась страница «Спасибо»</td>
+</tr>
+<tr>
+<td>Метки рекламы</td>
+<td>записались в поля заказа</td>
+</tr>
+<tr>
+<td>Комната вебинара</td>
+<td>открывается до формы «Представьтесь»</td>
+</tr>
+<tr>
+<td>Письма 1, 2, 3 и 7</td>
+<td>статус «Доставлено», в письме 1 имя и ссылка подставились</td>
+</tr>
+<tr>
+<td>Условие «Был на эфире?»</td>
+<td>ответ «Нет», ушло письмо 7 для тех, кто не пришёл</td>
+</tr>
+<tr>
+<td>Заказ курса</td>
+<td>заказ на 1 990 ₽ создан, открылась страница оплаты</td>
+</tr>
+<tr>
+<td>Тренинг до оплаты</td>
+<td>закрыт, ошибка 403</td>
+</tr>
+<tr>
+<td>Отметка оплаты</td>
+<td>поставил вручную, заказ завершился, открылись оба урока</td>
+</tr>
+<tr>
+<td>Письмо 4</td>
+<td>статус «Доставлено», имя и номер заказа подставились</td>
+</tr>
+<tr>
+<td>Письмо 5</td>
+<td>заказ не оплачен за час, письмо доставлено, номер, состав и сумма подставились</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="z" href="../screens/getcourse-22-uroki-obrezka.png"><img alt="Тренинг открыт ученику после оплаты" src="../screens/getcourse-22-uroki-obrezka.png" /></a></p>
+<p>После проверки страницы снова сняты с публикации, процессы остановлены.</p>
+<h2>Что показала проверка</h2>
+<ul>
+<li>Новое время не действует на тех, кто уже ждёт. Я поменял время в блоке, а заказ на ожидании сохранил старое. Его нужно продолжить вручную кнопкой «выполнить сейчас».</li>
+<li>Письмо может задержаться. Письма 1 и 4 стояли в очереди около восьми минут. Напоминание об оплате ушло через несколько минут после того, как истёк час.</li>
+<li>GetCourse шлёт и свои письма: «Заказ принят» и квитанцию. Перед запуском их нужно сверить с письмами процессов, чтобы человек не получал одно и то же дважды.</li>
+</ul>
+<h2>Что сделать перед настоящим запуском</h2>
+<ol>
+<li>Добавить в аккаунт документы школы и тексты согласий, поставить галочку согласия в формы.</li>
+<li>Заменить логотип, фото спикера и реквизиты.</li>
+<li>Настроить почтовый домен: SPF, DKIM, DMARC.</li>
+<li>Подключить платёжную систему и провести тестовую оплату.</li>
+<li>В письме 5 сделать ссылку на оплату кнопкой: сейчас она стоит обычным текстом.</li>
+<li>Опубликовать страницы, запустить процессы и ещё раз записаться с чужого устройства.</li>
+</ol>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 340" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#64748b"/></marker></defs>
+<rect width="1300" height="340" fill="#f8fafc"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Закрытый клуб: проверка подписки (6 блоков, 6 стрелок)</text>
+<g fill="#fff" stroke="#7c3aed" stroke-width="1.8" font-size="13" text-anchor="middle">
+<rect x="30" y="91" width="176" height="56" rx="10"/><rect x="280" y="91" width="176" height="56" rx="10"/>
+<rect x="530" y="91" width="176" height="56" rx="10" stroke-dasharray="6 4"/><rect x="780" y="91" width="176" height="56" rx="10"/>
+<rect x="1030" y="91" width="176" height="56" rx="10"/><rect x="530" y="232" width="176" height="56" rx="10"/></g>
+<g font-size="13" text-anchor="middle" fill="#0f172a">
+<text x="118" y="124">/start → «Вступить»</text><text x="368" y="124">Просьба подписаться</text>
+<text x="618" y="117">Проверка подписки</text><text x="618" y="135" font-size="11" fill="#b45309">функция проверки</text>
+<text x="868" y="124">Доступ: ссылка в клуб</text><text x="1118" y="117">Через сутки:</text><text x="1118" y="135">правила клуба</text>
+<text x="618" y="265">Нет подписки</text></g>
+<g fill="none" stroke="#64748b" stroke-width="1.8">
+<path d="M206,119 L278,119" marker-end="url(#a)"/><path d="M456,119 L528,119" marker-end="url(#a)"/>
+<path d="M706,119 L778,119" marker-end="url(#a)"/><path d="M956,119 L1028,119" marker-end="url(#a)"/>
+<path d="M600,147 L600,230" marker-end="url(#a)"/><path d="M636,230 L636,149" stroke-dasharray="6 4" marker-end="url(#a)"/></g>
+<g font-size="10.5" fill="#334155">
+<text x="242" y="110" text-anchor="middle">кнопка</text><text x="492" y="110" text-anchor="middle">«Я подписался»</text>
+<text x="742" y="110" text-anchor="middle">is_member = 1</text><text x="992" y="110" text-anchor="middle">+1 сутки</text>
+<text x="592" y="192" text-anchor="end">иначе</text><text x="644" y="192">«Проверить ещё раз»</text></g>
+<text x="24" y="320" font-size="11.5" fill="#64748b">Пунктир у блока проверки: способ проверки членства в канале не подтверждён документацией — подставляется после сверки с уроком курса.</text>
+</svg>

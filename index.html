@@ -360,6 +360,31 @@ h1{font-size:33px}h2{font-size:26px}
 <p><b>Решение.</b> Один сценарий на оба канала, проверка почты и телефона с повтором. Бот определяет мессенджер и создаёт в GetCourse заказ на 0 ₽ с нужной меткой.</p>
 <ul><li><a href="cases/13-registraciya-max-telegram.html">Разбор кейса</a></li><li><a href="salebot/13-registraciya-max-telegram.json">Воронка (JSON)</a></li></ul>
 </div><div class="cf"><figure><img loading="lazy" src="schemes/max-telegram-registraciya.svg" alt="Схема регистрации: вопросы в одну линию, ошибки возвращают к вопросу"><figcaption>Схема регистрации: вопросы в одну линию, ошибки возвращают к вопросу</figcaption></figure></div></div></details>
+<details id="k22"><summary><span class="ct">Три варианта оплаты и виджеты на странице</span><span class="cg">GetCourse + Tilda</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Продавать один курс на 30 дней, по акции и частями, не уводя человека со страницы.</p>
+<p><b>Решение.</b> Три предложения на один продукт и три виджета с формой заказа. При оплате частями курс открывается после второго платежа.</p>
+<ul><li><a href="cases/22-tarify-vidzhety-oplaty.html">Разбор кейса</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="screens/getcourse-33-tarify.png" alt="Страница с тремя тарифами"><figcaption>Страница с тремя тарифами</figcaption></figure></div></div></details>
+<details id="k21"><summary><span class="ct">Доступ после оплаты, стоп-урок и тест</span><span class="cg">GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Закрыть курс до оплаты и вести ученика по урокам по порядку.</p>
+<p><b>Решение.</b> Второй урок открывается только после принятого задания, прямая ссылка не помогает. Тест проверяется сам, есть три попытки.</p>
+<ul><li><a href="cases/21-dostup-stop-urok-test.html">Разбор кейса</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="screens/getcourse-29-stop-urok.png" alt="Стоп-урок держит второй урок"><figcaption>Стоп-урок держит второй урок</figcaption></figure></div></div></details>
+<details id="k19"><summary><span class="ct">Комната Bizon365: вход, чат и продажа в эфире</span><span class="cg">Вебинары</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Подготовить комнату по ТЗ и проверить её до вебинара.</p>
+<p><b>Решение.</b> Вход по почте и телефону, чат без ссылок и стоп-слов, баннер и кнопка включаются в эфире, потом зритель переходит на сайт. Провёл проверочный эфир и прошёл его как зритель.</p>
+<ul><li><a href="cases/19-komnata-bizon365.html">Разбор кейса</a></li><li><a href="checklists/vebinar-regulament.html">Регламент и чек-лист</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="screens/bizon-04-efir.png" alt="Эфир у зрителя, камера закрыта"><figcaption>Эфир у зрителя, камера закрыта</figcaption></figure></div></div></details>
+<details class="rest" id="rest"><summary><span class="ct">Показать остальные кейсы</span></summary>
+<details id="k20"><summary><span class="ct">Сертификат с автоматической выдачей</span><span class="cg">GetCourse</span></summary>
+<div class="cb"><div class="ctx">
+<p><b>Задача.</b> Выдавать сертификаты без ручной работы сотрудника.</p>
+<p><b>Решение.</b> Преподаватель принимает последнее задание, GetCourse сам подставляет имя, номер и дату. Сертификат появляется в профиле ученика.</p>
+<ul><li><a href="cases/20-sertifikat-getcourse.html">Разбор кейса</a></li></ul>
+</div><div class="cf"><figure><img loading="lazy" src="screens/getcourse-26-sertifikat.png" alt="Готовый сертификат"><figcaption>Готовый сертификат</figcaption></figure></div></div></details>
 <details id="k10"><summary><span class="ct">GetCourse: заказы с вебинара по доске по времени просмотра</span><span class="cg">GetCourse</span></summary>
 <div class="cb"><div class="ctx">
 <p><b>Задача.</b> Раскладывать нулевые заказы (регистрации на эфир) по доске по тому, сколько минут человек смотрел вебинар.</p>
@@ -378,7 +403,6 @@ h1{font-size:33px}h2{font-size:26px}
 <p><b>Решение.</b> Метки сохраняются в заказе, скрипт сводит регистрации, приход на эфир, оплаты и расход. На условных цифрах VK дал 140 регистраций и продажу за 14 000 ₽, Telegram — 90 регистраций и продажу за 4 500 ₽.</p>
 <ul><li><a href="cases/16-analitika-zapuska.html">Разбор и таблица</a></li><li><a href="checklists/analitika-metki.html">Чек-лист меток</a></li><li><a href="tools/otchet_po_metkam.py">Скрипт отчёта</a></li></ul>
 </div></div></details>
-<details class="rest" id="rest"><summary><span class="ct">Показать остальные кейсы</span></summary>
 <details id="k7"><summary><span class="ct">Лендинг вебинара на Tilda</span><span class="cg">Tilda</span></summary>
 <div class="cb"><div class="ctx">
 <p><b>Задача.</b> Страница записи на бесплатный вебинар по ТЗ: шапка, проблема, программа, спикер, форма записи, вопросы и ответы, футер.</p>

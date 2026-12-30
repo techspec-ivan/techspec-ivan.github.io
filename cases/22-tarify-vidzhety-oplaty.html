@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Три варианта оплаты и виджеты GetCourse на странице</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f5;--card:#fff;--fg:#14211d;--mut:#51605a;--acc:#176b49;--line:#14211d;--hair:#dbe3df;--soft:#e8eeeb;--wire:#8b9a94;--ok:#176b49;--part:#8a5a00;--dot:#d5deda}
+@media(prefers-color-scheme:dark){:root{--bg:#111514;--card:#181d1b;--fg:#e9efec;--mut:#a0ada7;--acc:#63cf9c;--line:#e9efec;--hair:#2b332f;--soft:#212826;--wire:#6f7f78;--ok:#63cf9c;--part:#e3b25a;--dot:#2a322f}}
+*{box-sizing:border-box}body{margin:0;font:400 17px/1.6 "Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:0 auto;padding:0 24px 80px}h1,h2,h3{font-weight:500;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.12;letter-spacing:-.02em;margin:32px 0 20px}h2{font-size:26px;margin:56px 0 12px}h3{font-size:20px;margin-top:32px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:4px}:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+strong,b{font-weight:500}img{display:block;max-width:100%;height:auto;margin:24px 0;border:1px solid var(--hair);border-radius:12px;background:#fff}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;border-bottom:1px solid var(--hair)}.top a,.end a{padding:12px 0}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px!important;border-radius:10px;background:var(--fg);color:var(--bg);text-decoration:none;font-weight:500;font-size:16px}.btn:hover{background:var(--acc)}
+.end{margin-top:72px;padding-top:32px;border-top:1px solid var(--hair);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+blockquote{margin:20px 0;padding:14px 20px;border-radius:12px;background:var(--soft);color:var(--mut)}blockquote p{margin:0}
+code{font:14px ui-monospace,Menlo,monospace;background:var(--soft);padding:2px 6px;border-radius:5px;overflow-wrap:anywhere}pre{overflow-x:auto;background:var(--soft);padding:16px;border-radius:12px}pre code{padding:0;background:none;overflow-wrap:normal}
+.t{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--hair);vertical-align:top}th{color:var(--mut);font-weight:500}li{margin:6px 0}
+.z,.z:hover{display:block;border:0;text-decoration:none;background:none}
+@media(max-width:600px){main{padding-left:20px;padding-right:20px}.z::after{content:"Открыть крупно";display:block;font-size:15px;color:var(--mut);margin:-12px 0 20px;text-decoration:underline;text-underline-offset:4px}ol,ul{padding-left:22px}
+.t:has(th:nth-child(3)) :is(table,tbody,tr,td){display:block}.t:has(th:nth-child(3)) thead{display:none}.t:has(th:nth-child(3)) tr{padding:14px 0;border-bottom:1px solid var(--hair)}.t:has(th:nth-child(3)) td{border:0;padding:2px 0}.t:has(th:nth-child(3)) td:first-child{font-weight:500}}
+</style></head>
+<body><main><div class="top"><a href="../index.html#cases">Все кейсы</a><a class="btn" href="https://t.me/ivan_v_v05">Написать</a></div>
+<h1>Три варианта оплаты и виджеты GetCourse на странице</h1>
+<blockquote>
+<p>Один курс продаётся тремя способами, заказ оформляется прямо на странице. Собрал в своём аккаунте, оплату провёл вручную.</p>
+</blockquote>
+<h2>Задача</h2>
+<p>Продавать один курс по-разному: с доступом на 30 дней, по акции до даты и частями. Человек оставляет данные, не уходя со страницы.</p>
+<h2>Предложения</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Предложение</th>
+<th>Цена</th>
+<th>Настройка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 дней</td>
+<td>9 990 ₽</td>
+<td>доступ на 30 дней с оплаты</td>
+</tr>
+<tr>
+<td>Акция до даты</td>
+<td>12 990 ₽ вместо 18 990 ₽</td>
+<td>срок продажи до 01.08.2027</td>
+</tr>
+<tr>
+<td>Частями</td>
+<td>12 990 ₽</td>
+<td>первый платёж 5 000 ₽</td>
+</tr>
+</tbody>
+</table></div>
+<p>Все три дают один продукт, поэтому состав курса меняется в одном месте.</p>
+<p><a class="z" href="../screens/getcourse-33-tarify.png"><img alt="Страница с тремя тарифами" src="../screens/getcourse-33-tarify.png" /></a>
+<a class="z" href="../screens/getcourse-34-vidzhet.png"><img alt="Форма заказа в окне" src="../screens/getcourse-34-vidzhet.png" /></a></p>
+<p>Виджет «30 дней» стоит ещё и на странице Tilda, в блоке с HTML-кодом.</p>
+<p><a class="z" href="../screens/tilda-01-vidzhet.png"><img alt="Виджет GetCourse на странице Tilda" src="../screens/tilda-01-vidzhet.png" /></a></p>
+<h2>Проверка</h2>
+<div class="t"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Отправить форму без телефона</td>
+<td>не ушла, показала незаполненное поле</td>
+</tr>
+<tr>
+<td>Оформить оплату частями</td>
+<td>заказ на 12 990 ₽, предложено внести 5 000 ₽</td>
+</tr>
+<tr>
+<td>Первый платёж 5 000 ₽</td>
+<td>заказ «Частично оплачен», курс закрыт</td>
+</tr>
+<tr>
+<td>Второй платёж 7 990 ₽</td>
+<td>заказ «Завершен», курс открылся</td>
+</tr>
+<tr>
+<td>Заказ со страницы Tilda</td>
+<td>создан на 9 990 ₽, открылась страница оплаты</td>
+</tr>
+<tr>
+<td>Страница Tilda на ширине телефона</td>
+<td>форма и кнопка видны целиком</td>
+</tr>
+</tbody>
+</table></div>
+<p><a class="z" href="../screens/getcourse-35-oplata-chastyami.png"><img alt="Страница оплаты с первым платежом" src="../screens/getcourse-35-oplata-chastyami.png" /></a>
+<a class="z" href="../screens/getcourse-36-istoriya-zakaza.png"><img alt="История заказа: две части оплаты" src="../screens/getcourse-36-istoriya-zakaza.png" /></a></p>
+<h2>Что показала проверка</h2>
+<ul>
+<li>Срок акции срабатывает не сразу. Я поставил вчерашнюю дату, а заказ по акции всё равно создался, и через 15 минут предложение ещё продавалось. В день окончания нужно проверить форму или снять предложение вручную.</li>
+<li>Просмотр из редактора виджета открывается только администратору. Проверять нужно на странице с кодом.</li>
+<li>Первая часть платежа курс не открывает. Если школе нужен доступ сразу, это отдельная настройка предложения.</li>
+</ul>
+<h2>Что проверить в школе</h2>
+<ol>
+<li>Подключить платёжную систему и оплатить картой.</li>
+<li>Если на Tilda нужны все три тарифа, проверить каждый виджет: там проверен только «30 дней».</li>
+</ol>
+<div class="end"><span>Нужно похожее для вашей школы?</span><a class="btn" href="https://t.me/ivan_v_v05">Написать в Telegram</a></div></main></body></html>
